@@ -294,8 +294,10 @@
     if (!DOSSIER_ENDPOINT) { dnote.textContent = 'El envío no está disponible en este momento.'; return; }
     dnote.textContent = 'Enviando…';
     try {
-      const r = await fetch(DOSSIER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ whatsapp: tel, email: mail, origen: 'dossier ÁUREA' }) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      // text/plain evita la verificación previa (CORS) que Apps Script no soporta; el servidor parsea el JSON.
+      const r = await fetch(DOSSIER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ whatsapp: tel, email: mail, origen: 'dossier ÁUREA' }) });
+      const res = await r.json();
+      if (!r.ok || !res.ok) throw new Error(res.error || 'HTTP ' + r.status);
       dform.reset(); dnote.textContent = '¡Listo! Te enviaremos el dossier a tu correo.';
     } catch (err) { dnote.textContent = 'No pudimos enviarlo. Intenta de nuevo en unos minutos.'; }
   });
