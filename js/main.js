@@ -215,7 +215,6 @@
     $('#mCta').href = wa(`Hola, quiero la ficha técnica del modelo ${m.n}${m.sub ? ' ' + m.sub : ''} (${m.m2} m²) de ÁUREA Centro Histórico.`);
     modal.showModal();
   };
-  $('[data-model]').addEventListener('click', (e) => openModel(M.find(m => m.k === e.currentTarget.dataset.model)));
 
   /* ---------- modelos: un modelo a la vez, elegido con un clic ---------- */
   const stage = $('#mstage'), mtabs = $('#mtabs'), stImg = $('#mstageImg');
