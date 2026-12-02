@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Josefin+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="js/vendor/lenis.css">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -37,7 +37,6 @@
     <a href="#historia">Memoria de Áurea</a><i aria-hidden="true">•</i>
     <a href="#modelos">Modelos</a><i aria-hidden="true">•</i>
     <a href="#ubicacion">Ubicación</a><i aria-hidden="true">•</i>
-    <a href="#contacto">Contacto</a><i aria-hidden="true">•</i>
     <a href="#dossier">Dossier</a><i aria-hidden="true">•</i>
   </nav>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
@@ -56,7 +55,7 @@
     <p class="hero__sub">Experiencia residencial boutique en el Centro Histórico de Mazatlán</p>
     <div class="hero__cta">
       <a class="btn btn--gold" href="#modelos">Explorar modelos</a>
-      <a class="btn btn--ghost" href="#contacto">Agendar visita</a>
+      <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://wa.me/526692528566?text=Hola%2C%20quiero%20agendar%20una%20visita%20a%20%C3%81UREA.">Agendar visita</a>
     </div>
   </div>
   <p class="hero__hint" id="heroHint"><span class="dot"></span> Mueve el cursor para encender la luz del atardecer</p>
@@ -87,27 +86,10 @@
 <section class="panel dark grain" id="ubicacion">
   <div class="wrap ubi">
     <div class="ubi__left">
-      <div class="car reveal" id="car" aria-roledescription="carrusel" aria-label="Imágenes del Centro Histórico de Mazatlán">
-        <div class="car__slides">
-          <figure class="car__s is-on"><img src="assets/img/beach.webp" alt="Atardecer sobre Olas Altas" loading="lazy" decoding="async"><figcaption><b>Olas Altas</b>El mar, a pocos pasos</figcaption></figure>
-          <figure class="car__s"><img src="assets/img/ch-casona.webp" alt="Casona colonial de fachada azul y arena en el Centro Histórico" loading="lazy" decoding="async"><figcaption><b>Casonas del Centro</b>Fachadas de colores y balcones de herrería<small class="car__credit">Foto: Dennis Sylvester Hurd · Wikimedia Commons</small></figcaption></figure>
-          <figure class="car__s"><img src="assets/img/ch-portales.webp" alt="Portales de la Plazuela Machado" loading="lazy" decoding="async"><figcaption><b>Portales de la Plazuela Machado</b>Sombra, arcos y palmeras<small class="car__credit">Foto: Dennis Sylvester Hurd · Wikimedia Commons</small></figcaption></figure>
-          <figure class="car__s"><img src="assets/img/d-plazuela.webp" alt="Plazuela Machado por la noche" loading="lazy" decoding="async"><figcaption><b>Plazuela Machado</b>Vida de noche en el corazón del Centro</figcaption></figure>
-          <figure class="car__s"><img src="assets/img/ch-olas.webp" alt="Costa de Olas Altas con el cerro al fondo" loading="lazy" decoding="async"><figcaption><b>Olas Altas</b>Frente al mar, a pasos del Centro<small class="car__credit">Foto: Dennis Sylvester Hurd · Wikimedia Commons</small></figcaption></figure>
-          <figure class="car__s"><img src="assets/img/bola-de-oro.webp" alt="Calle del Oro en el siglo XIX" loading="lazy" decoding="async"><figcaption><b>Calle del Oro</b>Una arteria comercial del siglo XIX</figcaption></figure>
-          <figure class="car__s"><img src="assets/img/ch-plaza.webp" alt="Plazuela Machado con esculturas y portales" loading="lazy" decoding="async"><figcaption><b>Plazuela Machado</b>Arte público bajo los árboles<small class="car__credit">Foto: Dennis Sylvester Hurd · Wikimedia Commons</small></figcaption></figure>
-          <figure class="car__s"><img src="assets/img/concept-photo.webp" alt="Fachada Art Déco original" loading="lazy" decoding="async"><figcaption><b>Art Déco</b>El edificio que vuelve a escribir su historia</figcaption></figure>
-          <figure class="car__s"><img src="assets/img/hero.webp" alt="ÁUREA en Niños Héroes y Sixto Osuna" loading="lazy" decoding="async"><figcaption><b>Niños Héroes y Sixto Osuna</b>ÁUREA, hoy</figcaption></figure>
-        </div>
-        <div class="car__ui">
-          <span class="car__count" id="carCount">01 / 05</span>
-          <div class="car__dots" id="carDots"></div>
-          <button class="car__btn" id="carPrev" aria-label="Imagen anterior">←</button>
-          <button class="car__btn" id="carNext" aria-label="Imagen siguiente">→</button>
-        </div>
-        <div class="car__bar" aria-hidden="true"><i id="carBar"></i></div>
+      <div class="car reveal">
+        <video class="car__video" src="assets/video/ubicacion.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video del Centro Histórico de Mazatlán"></video>
       </div>
-      <div class="ubi__text reveal">
+            <div class="ubi__text reveal">
         <h2 class="visually-hidden">Ubicación</h2>
         <p class="ubi__star" lang="en"><span aria-hidden="true">✦</span> <em>The only Centro Histórico in Mexico with a direct connection to the beach.</em></p>
         <p lang="en">A place where time seems to move slower. Between streets filled with history, architecture, plazas, and the nearby sea, the Historic Center preserves the essence of a Mazatlán to be enjoyed without rush.</p>
@@ -1063,83 +1045,6 @@
 
 
 
-<!-- ============ PILARES ============ -->
-<section class="panel dark grain" id="propuesta">
-  <img class="pv__mark" src="assets/img/logo-light.webp" alt="" aria-hidden="true">
-  <div class="wrap">
-    <header class="sec-head sec-head--light reveal">
-      <p class="eyebrow eyebrow--gold">Propuesta de valor</p>
-      <h2>Una nueva forma de habitar <em>la historia.</em></h2>
-      <p class="sec-head__lead">Cinco ideas sostienen cada decisión de ÁUREA. Recórrelas.</p>
-    </header>
-
-    <div class="pv reveal" id="pv" role="list">
-      <article class="pv__p is-on" role="listitem" tabindex="0" data-i="0" style="--c:#B4530F">
-        <img src="assets/img/bola-de-oro.webp" alt="" loading="lazy" decoding="async">
-        <div class="pv__shade"></div>
-        <span class="pv__n">01</span>
-        <h3 class="pv__t">Historia y arquitectura</h3>
-        <div class="pv__body">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 6 8 26v32h48V26z"/><path pathLength="1" d="M32 6v52M20 20l12 14M44 20 32 34M16 44l16-10 16 10"/></svg>
-          <h4>Historia y arquitectura</h4>
-          <p>Un edificio con antecedentes e identidad arquitectónica que conserva elementos de su esencia original.</p>
-          <span class="pv__tag">Art Déco · Calle del Oro</span>
-        </div>
-      </article>
-      <article class="pv__p" role="listitem" tabindex="0" data-i="1" style="--c:#8A3F0B">
-        <img src="assets/img/concept-photo.webp" alt="" loading="lazy" decoding="async">
-        <div class="pv__shade"></div>
-        <span class="pv__n">02</span>
-        <h3 class="pv__t">Restauración con propósito</h3>
-        <div class="pv__body">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M10 14h30a6 6 0 0 1 0 12H10zM22 26v34"/><path pathLength="1" d="M44 18l10 10M50 14l4 4"/></svg>
-          <h4>Restauración con propósito</h4>
-          <p>Intervenimos con respeto: cada material y cada detalle recuperado cuenta la historia del inmueble.</p>
-          <span class="pv__tag">Fachada · Materiales · Detalle</span>
-        </div>
-      </article>
-      <article class="pv__p" role="listitem" tabindex="0" data-i="2" style="--c:#8F6A66">
-        <img src="assets/img/d-stairs.webp" alt="" loading="lazy" decoding="async">
-        <div class="pv__shade"></div>
-        <span class="pv__n">03</span>
-        <h3 class="pv__t">Arte y cultura</h3>
-        <div class="pv__body">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 8C16 8 6 20 6 32c0 10 8 14 14 14 5 0 6-3 6-6 0-4 3-6 7-6h8c8 0 17-4 17-12C58 14 46 8 32 8z"/><circle pathLength="1" cx="20" cy="26" r="3"/><circle pathLength="1" cx="32" cy="19" r="3"/><circle pathLength="1" cx="44" cy="24" r="3"/></svg>
-          <h4>Arte y cultura</h4>
-          <p>El arte acompaña y enriquece los espacios, no únicamente como decoración.</p>
-          <span class="pv__tag">Galería de época · Obra</span>
-        </div>
-      </article>
-      <article class="pv__p" role="listitem" tabindex="0" data-i="3" style="--c:#7C8967">
-        <img src="assets/img/d-living.webp" alt="" loading="lazy" decoding="async">
-        <div class="pv__shade"></div>
-        <span class="pv__n">04</span>
-        <h3 class="pv__t">Experiencia residencial</h3>
-        <div class="pv__body">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M10 54V30l22-18 22 18v24z"/><path pathLength="1" d="M26 54V38h12v16M22 30h20"/></svg>
-          <h4>Experiencia residencial</h4>
-          <p>Una forma de habitar que prioriza la comodidad, la privacidad, la calidad y la conexión con el entorno.</p>
-          <span class="pv__tag">Confort · Privacidad · Calidad</span>
-        </div>
-      </article>
-      <article class="pv__p" role="listitem" tabindex="0" data-i="4" style="--c:#A6873D">
-        <img src="assets/img/beach.webp" alt="" loading="lazy" decoding="async">
-        <div class="pv__shade"></div>
-        <span class="pv__n">05</span>
-        <h3 class="pv__t">Ubicación y contexto</h3>
-        <div class="pv__body">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M6 14l16-6 20 6 16-6v42l-16 6-20-6-16 6z"/><path pathLength="1" d="M22 8v42M42 14v42"/></svg>
-          <h4>Ubicación y contexto</h4>
-          <p>Vivir cerca de la vida cultural, gastronómica, histórica y social de Mazatlán.</p>
-          <span class="pv__tag">Plazuela Machado · Olas Altas</span>
-        </div>
-      </article>
-    </div>
-    <div class="pv__bar" aria-hidden="true"><i id="pvBar"></i></div>
-  </div>
-</section>
-
-
 <!-- ============ EXPERIENCIA ============ -->
 <section class="panel dark grain" id="experiencia">
   <div class="wrap">
@@ -1223,7 +1128,21 @@
       </label>
     </div>
 
-    <ul class="cards" id="cards"></ul>
+    <div class="mtabs reveal" id="mtabs" role="group" aria-label="Elegir modelo"></div>
+    <div class="mstage reveal" id="mstage">
+      <div class="mstage__plan" id="mstagePlan"><img id="mstageImg" alt=""></div>
+      <div class="mstage__info">
+        <p class="eyebrow mstage__count" id="mstageCount" aria-live="polite">01 / 12</p>
+        <h3 class="mstage__name" id="mstageName"></h3>
+        <p class="mstage__m2" id="mstageM2"></p>
+        <ul class="mstage__list" id="mstageList"></ul>
+        <div class="mstage__btns">
+          <button type="button" class="mstage__arrow" id="mstagePrev" aria-label="Modelo anterior">←</button>
+          <button type="button" class="mstage__arrow" id="mstageNext" aria-label="Modelo siguiente">→</button>
+          <button type="button" class="btn btn--dark" id="mstageMore">Ver detalles</button>
+        </div>
+      </div>
+    </div>
     <p class="cards__empty" id="cardsEmpty" hidden>No hay modelos con esos criterios. Amplía la superficie.</p>
 
     <header class="sec-head sec-head--sm reveal">
@@ -1241,74 +1160,16 @@
 </section>
 
 
-<!-- ============ PARA QUIÉN ============ -->
-<section class="panel mauve grain" id="comunidad">
-  <div class="wrap">
-    <header class="sec-head sec-head--light reveal">
-      <p class="eyebrow">Para quién</p>
-      <h2>Un espacio propio, <em>con una historia que contar.</em></h2>
-    </header>
-    <div class="who">
-      <article class="who__card reveal">
-        <span class="who__n">01</span>
-        <h3>Tu segunda residencia</h3>
-        <p>Disfruta temporadas en Mazatlán: clima agradable, mar cercano, gastronomía y experiencias locales, en una propiedad con arquitectura e identidad.</p>
-      </article>
-      <article class="who__card reveal">
-        <span class="who__n">02</span>
-        <h3>Un estilo de vida</h3>
-        <p>Para quien busca algo distinto a un departamento convencional: privacidad, comodidad, diseño y la posibilidad de vivir el Centro a pie.</p>
-      </article>
-      <article class="who__card reveal">
-        <span class="who__n">03</span>
-        <h3>Un patrimonio</h3>
-        <p>Una propiedad diferenciada con características difíciles de replicar, que además puede formar parte de tu patrimonio. Consulta condiciones con nuestro equipo.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DOSSIER + CONTACTO ============ -->
+<!-- ============ DOSSIER ============ -->
 <section class="panel terra grain" id="dossier">
   <div class="wrap dos">
     <div class="dos__txt reveal">
       <p class="eyebrow eyebrow--light">Dossier</p>
       <h2>Conoce ÁUREA a fondo.</h2>
-      <p>Planos, especificaciones y todo el proyecto en un solo documento. Solicítalo y te lo enviamos por WhatsApp o correo.</p>
-      <a class="btn btn--cream" id="dossierBtn" target="_blank" rel="noopener" href="#">Solicitar dossier</a>
+      <p>Planos, especificaciones y todo el proyecto en un solo documento.</p>
+      <button class="btn btn--cream" id="dossierBtn" type="button" aria-haspopup="dialog">Más información</button>
     </div>
     <figure class="dos__poster reveal"><img src="assets/img/d-facade.webp" alt="ÁUREA Centro Histórico, render de fachada" loading="lazy" decoding="async"></figure>
-  </div>
-</section>
-
-<section class="panel sand" id="contacto">
-  <div class="wrap contact">
-    <div class="contact__info reveal">
-      <p class="eyebrow">Contacto</p>
-      <h2>Escribe tu propia historia dentro de una obra viva de <em>Mazatlán.</em></h2>
-      <ul class="contact__list">
-        <li><span>Ventas</span><a href="tel:+526692528566">669 252 8566</a></li>
-        <li><span>Ubicación</span>Niños Héroes y Sixto Osuna, Centro Histórico</li>
-        <li><span>Desarrolla</span>R+G Constructora · Desarrollos · Real Estate</li>
-      </ul>
-      <a class="btn btn--dark" target="_blank" rel="noopener" href="https://wa.me/526692528566?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20%C3%81UREA%20Centro%20Hist%C3%B3rico.">WhatsApp</a>
-    </div>
-    <form class="form reveal" id="form" novalidate>
-      <h3 class="form__title">Agenda tu visita<small>Te respondemos el mismo día</small></h3>
-      <label>Nombre<input name="nombre" required autocomplete="name"></label>
-      <label>Teléfono<input name="tel" type="tel" required autocomplete="tel"></label>
-      <label>Correo<input name="email" type="email" autocomplete="email"></label>
-      <fieldset>
-        <legend>Me interesa</legend>
-        <label class="opt"><input type="radio" name="interes" value="Conocer el proyecto" checked><span>Conocer el proyecto</span></label>
-        <label class="opt"><input type="radio" name="interes" value="Agendar una visita"><span>Agendar una visita</span></label>
-        <label class="opt"><input type="radio" name="interes" value="Recibir el dossier"><span>Recibir el dossier</span></label>
-        <label class="opt"><input type="radio" name="interes" value="Información para brokers"><span>Soy broker</span></label>
-      </fieldset>
-      <label>Mensaje<textarea name="msg" rows="3"></textarea></label>
-      <button class="btn btn--dark" type="submit">Enviar por WhatsApp</button>
-      <p class="form__note" id="formNote" role="status"></p>
-    </form>
   </div>
 </section>
 </main>
@@ -1339,6 +1200,19 @@
   </div>
 </dialog>
 
+<!-- Modal de dossier: WhatsApp y correo obligatorios -->
+<dialog class="dmodal" id="dossierModal" aria-labelledby="dmTitle">
+  <button class="modal__x" id="dmX" type="button" aria-label="Cerrar">×</button>
+  <form class="form dform" id="dossierForm" novalidate>
+    <p class="eyebrow">Dossier ÁUREA</p>
+    <h3 class="form__title" id="dmTitle">Recibe el dossier<small>Lo enviamos a tu correo</small></h3>
+    <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" required autocomplete="tel" placeholder="10 dígitos"></label>
+    <label>Correo electrónico<input name="email" type="email" required autocomplete="email" placeholder="tu@correo.com"></label>
+    <button class="btn btn--dark" type="submit">Enviar dossier</button>
+    <p class="form__note" id="dossierNote" role="status"></p>
+  </form>
+</dialog>
+
 <!-- Lightbox -->
 <dialog class="lightbox" id="lightbox" aria-label="Galería">
   <button class="modal__x" id="lbX" aria-label="Cerrar">×</button>
@@ -1349,6 +1223,6 @@
 <script defer src="js/vendor/gsap.min.js"></script>
 <script defer src="js/vendor/ScrollTrigger.min.js"></script>
 <script defer src="js/vendor/lenis.min.js"></script>
-<script defer src="js/main.js?v=2"></script>
+<script defer src="js/main.js?v=3"></script>
 </body>
 </html>
