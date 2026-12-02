@@ -14,7 +14,7 @@
   $('#year').textContent = new Date().getFullYear();
 
   /* ---------- header, progress, fab (un solo handler con rAF) ---------- */
-  const header = $('#header'), bar = $('#progress'), fab = $('#fab'), heroContent = $('.hero__content'), pvMark = $('.pv__mark');
+  const header = $('#header'), bar = $('#progress'), fab = $('#fab'), heroContent = $('.hero__content');
   let sTick = false, docH = 1, vh = innerHeight;
   const measure = () => { docH = Math.max(1, document.documentElement.scrollHeight - innerHeight); vh = innerHeight; };
   const onScroll = () => {
@@ -24,7 +24,6 @@
     fab.classList.toggle('is-on', y > vh * .7);
     if (!reduce) {
       if (y < vh) heroContent.style.transform = `translate3d(0,${y * .16}px,0)`;
-      if (pvMark) pvMark.style.setProperty('--rot', (-8 + (y / docH) * 40) + 'deg');
     }
   };
   addEventListener('scroll', () => { if (!sTick) { sTick = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -105,7 +104,7 @@
 
   /* active link */
   const links = $$('a', nav);
-  const secMap = { inicio: 'inicio', memoria: 'inicio', historia: 'historia', overview: 'historia', propuesta: 'historia', experiencia: 'historia', modelos: 'modelos', ubicacion: 'ubicacion', comunidad: 'ubicacion', dossier: 'dossier', contacto: 'contacto' };
+  const secMap = { inicio: 'inicio', memoria: 'inicio', historia: 'historia', overview: 'historia', experiencia: 'historia', modelos: 'modelos', ubicacion: 'ubicacion', dossier: 'dossier' };
   const spy = new IntersectionObserver((es) => es.forEach(e => {
     if (!e.isIntersecting) return;
     const id = secMap[e.target.id];
@@ -208,18 +207,6 @@
     { k: 'goldschmidt', n: 'Goldschmidt', m2: 95, r: 2, bg: '#e6d4bc', d: ['Sala / comedor', 'Cocina', '2 recámaras', '1.5 baños'] },
     { k: 'delOro', n: 'Del Oro', sub: 'Penthouse', m2: 148, r: 3, ph: true, bg: '#a9b594', d: ['Sala', 'Comedor', 'Cocina', '3 recámaras', '3.5 baños', 'Terraza privada con vista'] }
   ];
-  const ul = $('#cards');
-  ul.innerHTML = M.map((m, i) => m.ph ? '' : `<li class="card" data-i="${i}" style="--bg:${m.bg}"><button type="button" aria-label="Ver modelo ${m.n}${m.sub ? ' ' + m.sub : ''}, ${m.m2} metros cuadrados">
-      <span class="card__plan"><img src="assets/img/plans/${m.k}.webp" alt="Plano del modelo ${m.n}" loading="lazy"></span>
-      <span class="card__meta"><h3>${m.n}<i>${m.m2} m²</i></h3><p>${m.d.filter(x => /recámara/.test(x)).join('')} · ${m.d.filter(x => /baño/.test(x)).join('')}</p></span></button></li>`).join('');
-  let filter = 'all', max = 95;
-  const apply = () => {
-    let n = 0;
-    $$('.card', ul).forEach(c => { const m = M[c.dataset.i]; const ok = (filter === 'all' || String(m.r) === filter) && m.m2 <= max; c.hidden = !ok; n += ok; });
-    $('#cardsEmpty').hidden = n > 0;
-  };
-  $$('.chips button').forEach(b => b.addEventListener('click', () => { $$('.chips button').forEach(x => x.classList.toggle('is-on', x === b)); filter = b.dataset.f; apply(); }));
-  $('#range').addEventListener('input', (e) => { max = +e.target.value; $('#rangeOut').textContent = max; apply(); });
   const modal = $('#modal');
   const openModel = (m) => {
     $('#mPlan').style.setProperty('--bg', m.bg); $('#mImg').src = `assets/img/plans/${m.k}.webp`; $('#mImg').alt = `Plano del modelo ${m.n}`;
@@ -228,8 +215,45 @@
     $('#mCta').href = wa(`Hola, quiero la ficha técnica del modelo ${m.n}${m.sub ? ' ' + m.sub : ''} (${m.m2} m²) de ÁUREA Centro Histórico.`);
     modal.showModal();
   };
-  ul.addEventListener('click', (e) => { const li = e.target.closest('.card'); if (li) openModel(M[li.dataset.i]); });
   $('[data-model]').addEventListener('click', (e) => openModel(M.find(m => m.k === e.currentTarget.dataset.model)));
+
+  /* ---------- modelos: un modelo a la vez, elegido con un clic ---------- */
+  const stage = $('#mstage'), mtabs = $('#mtabs'), stImg = $('#mstageImg');
+  const idx = M.map((_, i) => i).filter(i => !M[i].ph);
+  mtabs.innerHTML = idx.map(i => `<button type="button" data-i="${i}" aria-pressed="false">${M[i].n} · ${M[i].m2} m²</button>`).join('');
+  const tabBtns = $$('button', mtabs);
+  let cur = idx[0], filter = 'all', max = 95;
+  const ok = (i) => (filter === 'all' || String(M[i].r) === filter) && M[i].m2 <= max;
+  const anim = (el, from, delay = 0, dur = 700) => { if (!reduce && el.animate) el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: dur, delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); };
+  const showModel = (i, dir = 1) => {
+    cur = i; const m = M[i], list = idx.filter(ok), pos = list.indexOf(i);
+    tabBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+    stage.style.setProperty('--bg-m', m.bg);
+    stImg.src = `assets/img/plans/${m.k}.webp`; stImg.alt = `Plano del modelo ${m.n}`;
+    anim(stImg, `translateX(${dir * 70}px) scale(.94)`, 0, 800);
+    $('#mstageCount').textContent = `${String(pos + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+    $('#mstageName').textContent = m.n; anim($('#mstageName'), 'translateY(30px)', 120);
+    $('#mstageM2').textContent = m.m2 + ' m²'; anim($('#mstageM2'), 'translateY(24px)', 200);
+    const lis = $('#mstageList');
+    lis.innerHTML = m.d.map(x => `<li>${x}</li>`).join('');
+    $$('li', lis).forEach((li, k) => anim(li, 'translateY(16px)', 260 + k * 70, 600));
+  };
+  const step = (d) => { const list = idx.filter(ok); if (!list.length) return; const p = Math.max(0, list.indexOf(cur)); showModel(list[(p + d + list.length) % list.length], d); };
+  $('#mstagePrev').addEventListener('click', () => step(-1));
+  $('#mstageNext').addEventListener('click', () => step(1));
+  $('#mstageMore').addEventListener('click', () => openModel(M[cur]));
+  mtabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; if (i !== cur) showModel(i, i > cur ? 1 : -1); });
+  const applyFilters = () => {
+    tabBtns.forEach(b => { b.hidden = !ok(+b.dataset.i); });
+    const list = idx.filter(ok);
+    $('#cardsEmpty').hidden = list.length > 0; stage.hidden = list.length === 0;
+    if (list.length && !list.includes(cur)) showModel(list[0], 1);
+  };
+  $$('.chips button').forEach(b => b.addEventListener('click', () => { $$('.chips button').forEach(x => x.classList.toggle('is-on', x === b)); filter = b.dataset.f; applyFilters(); }));
+  $('#range').addEventListener('input', (e) => { max = +e.target.value; $('#rangeOut').textContent = max; applyFilters(); });
+  showModel(cur, 0);
+  applyFilters();
+
   const closeOnBackdrop = (d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
   closeOnBackdrop(modal); $('#modalX').addEventListener('click', () => modal.close());
 
@@ -254,64 +278,25 @@
   $('#map').addEventListener('mouseleave', () => setPoi(null));
   $('#poi').addEventListener('mouseleave', () => setPoi(null));
 
-  /* ---------- propuesta de valor: paneles ---------- */
-  const pv = $('#pv'), pvs = $$('.pv__p', pv), pvBar = $('#pvBar');
-  let pvI = 0, pvTimer = null, pvPaused = false; const PV_T = 6500;
-  const runBar = (bar, t) => { bar.classList.remove('run'); void bar.offsetWidth; bar.style.setProperty('--t', t + 'ms'); if (!pvPaused || bar !== pvBar) bar.classList.add('run'); };
-  const setPv = (i, user) => {
-    pvI = (i + pvs.length) % pvs.length;
-    pvs.forEach((p, k) => { p.classList.toggle('is-on', k === pvI); p.setAttribute('aria-expanded', k === pvI); });
-    clearTimeout(pvTimer);
-    if (!reduce && !pvPaused) { runBar(pvBar, PV_T); pvTimer = setTimeout(() => setPv(pvI + 1), PV_T); }
-  };
-  pvs.forEach((p, k) => {
-    p.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) setPv(k, true); });
-    p.addEventListener('click', () => setPv(k, true));
-    p.addEventListener('focus', () => setPv(k, true));
-    p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPv(k, true); } if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pvs[(k + 1) % pvs.length].focus(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pvs[(k + pvs.length - 1) % pvs.length].focus(); } });
-    p.addEventListener('pointermove', (e) => { const r = p.getBoundingClientRect(); p.style.setProperty('--mx', (e.clientX - r.left) + 'px'); p.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-  });
-  pv.addEventListener('mouseenter', () => { pvPaused = true; clearTimeout(pvTimer); pvBar.classList.remove('run'); pvBar.style.transform = 'scaleX(0)'; });
-  pv.addEventListener('mouseleave', () => { pvPaused = false; setPv(pvI); });
-  // arranca el ciclo solo cuando la sección es visible
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setPv(0); } }, { threshold: .35 }).observe(pv);
-  const setPvW = () => { pv.style.setProperty('--pvw', Math.round(pv.clientWidth * .62) + 'px'); };
-  setPvW(); addEventListener('resize', setPvW);
-
-  /* ---------- carrusel del Centro Histórico ---------- */
-  const car = $('#car'), cs = $$('.car__s', car), dots = $('#carDots'), cBar = $('#carBar');
-  const C_T = 6000; let cI = 0, cTimer = null, cHover = false;
-  cs.forEach((_, k) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ir a la imagen ' + (k + 1)); b.addEventListener('click', () => setCar(k)); dots.appendChild(b); });
-  const setCar = (i) => {
-    cI = (i + cs.length) % cs.length;
-    cs.forEach((s, k) => s.classList.toggle('is-on', k === cI));
-    $$('button', dots).forEach((b, k) => b.classList.toggle('is-on', k === cI));
-    $('#carCount').textContent = String(cI + 1).padStart(2, '0') + ' / ' + String(cs.length).padStart(2, '0');
-    clearTimeout(cTimer); cBar.classList.remove('run'); void cBar.offsetWidth;
-    if (!reduce && !cHover) { cBar.style.setProperty('--t', C_T + 'ms'); cBar.classList.add('run'); cTimer = setTimeout(() => setCar(cI + 1), C_T); }
-  };
-  $('#carPrev').addEventListener('click', () => setCar(cI - 1));
-  $('#carNext').addEventListener('click', () => setCar(cI + 1));
-  car.addEventListener('mouseenter', () => { cHover = true; clearTimeout(cTimer); cBar.classList.remove('run'); });
-  car.addEventListener('mouseleave', () => { cHover = false; setCar(cI); });
-  let tx0 = null; car.addEventListener('touchstart', (e) => tx0 = e.touches[0].clientX, { passive: true });
-  car.addEventListener('touchend', (e) => { if (tx0 === null) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 40) setCar(cI + (dx < 0 ? 1 : -1)); tx0 = null; });
-  setCar(0);
-
-  /* ---------- dossier + contacto (WhatsApp, sin backend) ---------- */
-  $('#dossierBtn').href = wa('Hola, me gustaría recibir el dossier de ÁUREA Centro Histórico.');
-  const form = $('#form'), note = $('#formNote');
-  form.addEventListener('submit', (e) => {
+  /* ---------- dossier: WhatsApp y correo obligatorios ---------- */
+  // URL del servicio que envía el dossier por correo (p. ej. Formspree, EmailJS o un backend propio).
+  const DOSSIER_ENDPOINT = '';
+  const dm = $('#dossierModal'), dform = $('#dossierForm'), dnote = $('#dossierNote');
+  $('#dossierBtn').addEventListener('click', () => { dnote.textContent = ''; dm.showModal(); });
+  $('#dmX').addEventListener('click', () => dm.close());
+  closeOnBackdrop(dm);
+  dform.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const f = new FormData(form), nombre = (f.get('nombre') || '').trim(), tel = (f.get('tel') || '').trim();
-    $$('input', form).forEach(i => i.classList.remove('is-bad'));
-    if (!nombre || tel.replace(/\D/g, '').length < 8) {
-      if (!nombre) form.nombre.classList.add('is-bad'); if (tel.replace(/\D/g, '').length < 8) form.tel.classList.add('is-bad');
-      note.textContent = 'Por favor completa tu nombre y un teléfono válido.'; return;
-    }
-    const txt = `Hola, soy ${nombre}. Me interesa: ${f.get('interes')}.${f.get('msg') ? ' ' + f.get('msg').trim() : ''} Mi teléfono: ${tel}${f.get('email') ? ', correo: ' + f.get('email') : ''}.`;
-    note.textContent = 'Abriendo WhatsApp con tu mensaje…';
-    window.open(wa(txt), '_blank', 'noopener');
-    form.reset();
+    const tel = dform.whatsapp.value.replace(/\D/g, ''), mail = dform.email.value.trim();
+    const telOk = tel.length >= 10, mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
+    dform.whatsapp.classList.toggle('is-bad', !telOk); dform.email.classList.toggle('is-bad', !mailOk);
+    if (!telOk || !mailOk) { dnote.textContent = 'Escribe un WhatsApp de 10 dígitos y un correo válido.'; return; }
+    if (!DOSSIER_ENDPOINT) { dnote.textContent = 'El envío no está disponible en este momento.'; return; }
+    dnote.textContent = 'Enviando…';
+    try {
+      const r = await fetch(DOSSIER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ whatsapp: tel, email: mail, origen: 'dossier ÁUREA' }) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      dform.reset(); dnote.textContent = '¡Listo! Te enviaremos el dossier a tu correo.';
+    } catch (err) { dnote.textContent = 'No pudimos enviarlo. Intenta de nuevo en unos minutos.'; }
   });
 })();
