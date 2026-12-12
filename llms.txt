@@ -1,0 +1,31 @@
+# ÁUREA Centro Histórico
+
+> ÁUREA Centro Histórico es una experiencia residencial boutique de 31 residencias dentro de una joya Art Déco en el Centro Histórico de Mazatlán, Sinaloa, México (cruce de Niños Héroes y Sixto Osuna). Es un proyecto de R+G (constructora, desarrollos y real estate). Tagline: "More than a home, a story."
+
+## Páginas clave
+
+- [Inicio (versión HTML)](https://aureacentrohistorico.mx/): sitio completo con modelos, ubicación, galería y acceso al dossier.
+- [Versión en Markdown](https://aureacentrohistorico.mx/index.md): el mismo contenido de inicio en texto plano, optimizado para agentes.
+- [Nosotros](https://aureacentrohistorico.mx/nosotros.html): quién desarrolla ÁUREA (R+G) y la historia del edificio.
+- [Contacto](https://aureacentrohistorico.mx/contacto.html): teléfono, WhatsApp y dirección.
+- [Aviso de privacidad](https://aureacentrohistorico.mx/aviso-de-privacidad.html): tratamiento de los datos del formulario del dossier.
+- [Términos de uso](https://aureacentrohistorico.mx/terminos.html): carácter informativo del sitio y uso del contenido.
+- [Sitemap](https://aureacentrohistorico.mx/sitemap.xml): URLs del sitio.
+
+## Secciones de la página de inicio
+
+- Memoria de Áurea: historia del sitio (la antigua Calle del Oro y La Bola de Oro, el edificio Art Déco de José Freeman Rojo).
+- Espacios: Access & Concierge, Outdoor & Social Zone, Coffee Station, Roof & Experiences.
+- Residencias: trece diseños de planta, de 1 a 2 recámaras, hasta 95 m².
+- Ubicación: Centro Histórico de Mazatlán, a pie de Niños Héroes y Sixto Osuna.
+- Dossier: planos, especificaciones y todo el proyecto en un documento (se solicita con WhatsApp y correo).
+
+## Contacto
+
+- WhatsApp / teléfono: +52 669 249 4147 (https://wa.me/526692494147)
+- Dirección: Niños Héroes y Sixto Osuna, Centro Histórico, Mazatlán, Sinaloa, México
+
+## Políticas de uso
+
+- Búsqueda: permitida. Entrenamiento de modelos de IA: no permitido (ver robots.txt, Content-Signal).
+- Las imágenes del sitio son ilustrativas. Superficies, acabados y especificaciones sujetos a cambio y a validación oficial.

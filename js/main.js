@@ -270,10 +270,21 @@
     $$('.route').forEach(r => r.classList.toggle('is-on', r.dataset.poi === k));
     $$('#poi li').forEach(l => l.classList.toggle('is-on', l.dataset.poi === k));
   };
-  $$('.poi[data-poi], #poi li').forEach(el => {
+  const bindPoi = (els) => els.forEach(el => {
     ['mouseenter', 'focus', 'click'].forEach(ev => el.addEventListener(ev, () => setPoi(el.dataset.poi)));
   });
-  $$('.poi[data-poi]').forEach(el => el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPoi(el.dataset.poi); } }));
+  bindPoi($$('#poi li'));
+  // El mapa SVG (≈180 KB) vive en assets/map.svg y se inserta aquí para mantener ligero el HTML.
+  const slot = $('#mapsvg[data-src]');
+  if (slot) {
+    fetch(slot.dataset.src).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(svg => {
+      slot.outerHTML = svg;
+      const pois = $$('.poi[data-poi]');
+      bindPoi(pois);
+      pois.forEach(el => el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPoi(el.dataset.poi); } }));
+      centerMap();
+    }).catch(() => {});
+  }
   $('#map').addEventListener('mouseleave', () => setPoi(null));
   $('#poi').addEventListener('mouseleave', () => setPoi(null));
 
