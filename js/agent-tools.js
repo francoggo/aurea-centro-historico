@@ -34,7 +34,7 @@
     tagline: 'More than a home, a story.',
     residences: { count: 31, floorPlanDesigns: 13, bedrooms: '1 a 2', maxAreaM2: 95 },
     amenities: ['Access & Concierge', 'Outdoor & Social Zone', 'Coffee Station', 'Roof & Experiences'],
-    sections: ['Memoria de Áurea', 'Modelos', 'Ubicación', 'Dossier'],
+    sections: ['Ubicación', 'Modelos', 'Dossier'],
     pages: {
       home: 'https://aureacentrohistorico.mx/',
       about: 'https://aureacentrohistorico.mx/nosotros.html',

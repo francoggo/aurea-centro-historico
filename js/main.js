@@ -107,7 +107,7 @@
 
   /* active link */
   const links = $$('a', nav);
-  const secMap = { inicio: 'inicio', memoria: 'inicio', historia: 'historia', overview: 'historia', experiencia: 'historia', modelos: 'modelos', ubicacion: 'ubicacion', dossier: 'dossier' };
+  const secMap = { inicio: 'inicio', memoria: 'inicio', ubicacion: 'ubicacion', modelos: 'modelos', dossier: 'dossier' };
   const spy = new IntersectionObserver((es) => es.forEach(e => {
     if (!e.isIntersecting) return;
     const id = secMap[e.target.id];
