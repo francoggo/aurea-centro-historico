@@ -8,8 +8,16 @@
 (() => {
   'use strict';
 
-  const mc = typeof navigator !== 'undefined' ? navigator.modelContext : undefined;
-  if (!mc || typeof mc.registerTool !== 'function') return;
+  // Algunos navegadores y polyfills exponen navigator.modelContext después de la
+  // carga; se reintenta unos segundos y se registra una sola vez.
+  let done = false;
+  const tryRegister = () => {
+    const mc = typeof navigator !== 'undefined' ? navigator.modelContext : undefined;
+    if (done || !mc || typeof mc.registerTool !== 'function') return done;
+    done = true;
+    register(mc);
+    return true;
+  };
 
   const CONTACT = {
     name: 'ÁUREA Centro Histórico',
@@ -29,6 +37,10 @@
     sections: ['Memoria de Áurea', 'Modelos', 'Ubicación', 'Dossier'],
     pages: {
       home: 'https://aureacentrohistorico.mx/',
+      about: 'https://aureacentrohistorico.mx/nosotros.html',
+      contact: 'https://aureacentrohistorico.mx/contacto.html',
+      terms: 'https://aureacentrohistorico.mx/terminos.html',
+      privacy: 'https://aureacentrohistorico.mx/aviso-de-privacidad.html',
       markdown: 'https://aureacentrohistorico.mx/index.md',
       llms: 'https://aureacentrohistorico.mx/llms.txt'
     }
@@ -36,6 +48,7 @@
 
   const text = (obj) => ({ content: [{ type: 'text', text: JSON.stringify(obj, null, 2) }] });
 
+  const register = (mc) => {
   mc.registerTool({
     name: 'get_contact_info',
     description: 'Devuelve el teléfono, WhatsApp y dirección de ÁUREA Centro Histórico en Mazatlán.',
@@ -60,4 +73,13 @@
       return text({ opened: Boolean(btn), note: 'El usuario debe completar WhatsApp y correo para recibir el dossier.' });
     }
   });
+  };
+
+  if (!tryRegister()) {
+    let tries = 0;
+    const timer = setInterval(() => {
+      if (tryRegister() || ++tries >= 20) clearInterval(timer);
+    }, 250);
+    window.addEventListener('load', tryRegister, { once: true });
+  }
 })();

@@ -12,6 +12,12 @@
 - [Términos de uso](https://aureacentrohistorico.mx/terminos.html): carácter informativo del sitio y uso del contenido.
 - [Sitemap](https://aureacentrohistorico.mx/sitemap.xml): URLs del sitio.
 
+## Herramientas para agentes
+
+- Servidor MCP (Streamable HTTP, solo lectura, sin autenticación): https://aureacentrohistorico.mx/mcp/
+- MCP Server Card: https://aureacentrohistorico.mx/.well-known/mcp/server-card.json
+- WebMCP en la página de inicio: get_contact_info, get_project_overview, open_dossier_form y el formulario request_dossier.
+
 ## Secciones de la página de inicio
 
 - Memoria de Áurea: historia del sitio (la antigua Calle del Oro y La Bola de Oro, el edificio Art Déco de José Freeman Rojo).

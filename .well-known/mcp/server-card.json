@@ -1,0 +1,51 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "aurea-centro-historico",
+    "title": "ÁUREA Centro Histórico",
+    "version": "1.0.0"
+  },
+  "name": "aurea-centro-historico",
+  "title": "ÁUREA Centro Histórico",
+  "description": "Información pública de ÁUREA Centro Histórico: 31 residencias boutique en un edificio Art Déco del Centro Histórico de Mazatlán, Sinaloa. Herramientas de solo lectura.",
+  "websiteUrl": "https://aureacentrohistorico.mx/",
+  "iconUrl": "https://aureacentrohistorico.mx/assets/img/logo-color.webp",
+  "documentationUrl": "https://aureacentrohistorico.mx/llms.txt",
+  "endpoint": "https://aureacentrohistorico.mx/mcp/",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://aureacentrohistorico.mx/mcp/"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aureacentrohistorico.mx/mcp/"
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "tools": [
+    {
+      "name": "get_contact_info",
+      "title": "Contacto",
+      "description": "Teléfono, WhatsApp, redes y dirección de ÁUREA Centro Histórico en Mazatlán."
+    },
+    {
+      "name": "get_project_overview",
+      "title": "Resumen del proyecto",
+      "description": "Resumen de ÁUREA Centro Histórico: residencias, plantas, amenidades y páginas del sitio."
+    }
+  ],
+  "contact": {
+    "url": "https://aureacentrohistorico.mx/contacto.html"
+  }
+}

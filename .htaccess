@@ -4,6 +4,7 @@ AddDefaultCharset utf-8
 # AddDefaultCharset ya agrega charset=utf-8; no repetirlo aquí.
 AddType text/markdown .md
 AddType text/plain .txt
+AddType application/json .json
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -23,6 +24,11 @@ AddType text/plain .txt
   # Sin comillas: LiteSpeed (Hostinger) copia las \" tal cual al encabezado.
   <FilesMatch "^index\.html$">
     Header set Link "<https://aureacentrohistorico.mx/index.md>; rel=alternate, <https://aureacentrohistorico.mx/llms.txt>; rel=describedby, <https://aureacentrohistorico.mx/sitemap.xml>; rel=sitemap"
+  </FilesMatch>
+  # MCP Server Card (SEP-1649): legible desde cualquier origen.
+  <FilesMatch "^server-card\.json$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
   <FilesMatch "^index\.md$">
     Header set Link "<https://aureacentrohistorico.mx/>; rel=canonical"
