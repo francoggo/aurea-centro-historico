@@ -289,7 +289,7 @@
   $('#poi').addEventListener('mouseleave', () => setPoi(null));
 
   /* ---------- dossier: WhatsApp y correo obligatorios ---------- */
-  // api/dossier.php manda cada solicitud a info@aureacentrohistorico.mx.
+  // api/dossier.php avisa a info@aureacentrohistorico.mx y le manda el dossier a la persona.
   const DOSSIER_ENDPOINT = 'api/dossier.php';
   const dm = $('#dossierModal'), dform = $('#dossierForm'), dnote = $('#dossierNote');
   $('#dossierBtn').addEventListener('click', () => { dnote.textContent = ''; dm.showModal(); });
@@ -308,7 +308,7 @@
       const res = await r.json().catch(() => ({}));
       if (r.status === 429) { dnote.textContent = 'Recibimos varias solicitudes desde tu conexión. Intenta más tarde o escríbenos por WhatsApp.'; return; }
       if (!r.ok || !res.ok) throw new Error(res.error || 'HTTP ' + r.status);
-      dform.reset(); dnote.textContent = '¡Listo! Recibimos tus datos; te enviaremos el dossier a tu correo.';
+      dform.reset(); dnote.textContent = '¡Listo! Te enviamos el dossier a tu correo. Si no lo ves, revisa tu carpeta de spam.';
     } catch (err) { dnote.textContent = 'No pudimos enviarlo. Intenta de nuevo en unos minutos.'; }
   });
 })();

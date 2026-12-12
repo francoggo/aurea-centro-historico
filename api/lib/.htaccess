@@ -1,0 +1,2 @@
+# Solo PHP puede leer estas librerías; nunca se sirven por web.
+Require all denied
