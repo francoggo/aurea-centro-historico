@@ -4,7 +4,7 @@
 
 ## Páginas clave
 
-- [Inicio (versión HTML)](https://aureacentrohistorico.mx/): sitio completo con modelos, ubicación, galería y acceso al dossier.
+- [Inicio (versión HTML)](https://aureacentrohistorico.mx/): sitio completo con modelos, ubicación y acceso al dossier.
 - [Versión en Markdown](https://aureacentrohistorico.mx/index.md): el mismo contenido de inicio en texto plano, optimizado para agentes.
 - [Nosotros](https://aureacentrohistorico.mx/nosotros.html): quién desarrolla ÁUREA (R+G) y la historia del edificio.
 - [Contacto](https://aureacentrohistorico.mx/contacto.html): teléfono, WhatsApp y dirección.
