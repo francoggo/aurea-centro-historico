@@ -447,3 +447,5 @@ legend{width:100%;margin-bottom:8px}
   .mstage__list{grid-template-columns:1fr}
   .mstage__name{font-size:40px}
 }
+/* campo trampa anti-spam del dossier: fuera de la vista */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}

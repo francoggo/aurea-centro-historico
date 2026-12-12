@@ -33,7 +33,7 @@ A pie de Niños Héroes y Sixto Osuna, en el Centro Histórico de Mazatlán: cal
 
 ## Dossier
 
-Planos, especificaciones y todo el proyecto en un solo documento. Se solicita en el sitio con WhatsApp y correo electrónico.
+Planos, especificaciones y todo el proyecto en un solo documento. Se solicita en el sitio con nombre, WhatsApp y correo electrónico.
 
 ---
 

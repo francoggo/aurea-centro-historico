@@ -25,7 +25,7 @@
 <link rel="preload" href="assets/fonts/AppleGaramond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/JosefinSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="js/vendor/lenis.css">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 
@@ -336,11 +336,13 @@
 
 <dialog class="dmodal" id="dossierModal" aria-labelledby="dmTitle">
   <button class="modal__x" id="dmX" type="button" aria-label="Cerrar">×</button>
-  <form class="form dform" id="dossierForm" novalidate toolname="request_dossier" tooldescription="Solicita el dossier de ÁUREA Centro Histórico. Pide el WhatsApp (10 dígitos) y el correo del usuario; el dossier llega a ese correo. El usuario revisa y envía el formulario.">
+  <form class="form dform" id="dossierForm" novalidate toolname="request_dossier" tooldescription="Solicita el dossier de ÁUREA Centro Histórico. Pide el nombre, el WhatsApp (10 dígitos) y el correo del usuario; el dossier llega a ese correo. El usuario revisa y envía el formulario.">
     <p class="eyebrow">Dossier ÁUREA</p>
     <h3 class="form__title" id="dmTitle">Recibe el dossier<small>Lo enviamos a tu correo</small></h3>
+    <label>Nombre<input name="nombre" toolparamdescription="Nombre del usuario" type="text" required autocomplete="name" maxlength="80" placeholder="Tu nombre"></label>
     <label>WhatsApp<input name="whatsapp" toolparamdescription="WhatsApp del usuario, 10 dígitos" type="tel" inputmode="tel" required autocomplete="tel" placeholder="10 dígitos"></label>
     <label>Correo electrónico<input name="email" toolparamdescription="Correo del usuario donde se envía el dossier" type="email" required autocomplete="email" placeholder="tu@correo.com"></label>
+    <label class="hp" aria-hidden="true">Empresa<input name="empresa" toolparamdescription="No llenar: debe quedar vacío" type="text" tabindex="-1" autocomplete="off"></label>
     <button class="btn btn--dark" type="submit">Enviar dossier</button>
     <p class="form__note" id="dossierNote" role="status"></p>
   </form>
@@ -355,7 +357,7 @@
 <script defer src="js/vendor/gsap.min.js"></script>
 <script defer src="js/vendor/ScrollTrigger.min.js"></script>
 <script defer src="js/vendor/lenis.min.js"></script>
-<script defer src="js/main.js?v=5"></script>
+<script defer src="js/main.js?v=6"></script>
 <script defer src="js/agent-tools.js"></script>
 </body>
 </html>
