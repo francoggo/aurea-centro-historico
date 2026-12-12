@@ -1,7 +1,15 @@
 /* Páginas de texto de ÁUREA (nosotros, contacto, legales) */
+/* Fuentes alojadas en el sitio (WOFF2 recortado a latín). Patrón del dossier:
+   títulos en Josefin Sans mayúsculas; texto en Apple Garamond regular;
+   subtítulos, destacados y nombres en Apple Garamond negrita cursiva. */
+@font-face{font-family:'Apple Garamond';src:url(../assets/fonts/AppleGaramond.woff2) format('woff2');font-weight:300 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Apple Garamond';src:url(../assets/fonts/AppleGaramond-Italic.woff2) format('woff2');font-weight:300 500;font-style:italic;font-display:swap}
+@font-face{font-family:'Apple Garamond';src:url(../assets/fonts/AppleGaramond-Bold.woff2) format('woff2');font-weight:600 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Apple Garamond';src:url(../assets/fonts/AppleGaramond-BoldItalic.woff2) format('woff2');font-weight:600 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Josefin Sans';src:url(../assets/fonts/JosefinSans-latin.woff2) format('woff2');font-weight:300 600;font-style:normal;font-display:swap}
 :root{--cream:#FFF5EA;--ink:#2A2420;--dark:#2A2A2A;--gold:#C9A85C;--terra:#B4530F;--mauve-d:#8F6A66}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'EB Garamond',Garamond,Georgia,serif;font-size:clamp(18px,1.25vw,20px);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Apple Garamond','ITC Garamond',Garamond,Georgia,serif;font-size:clamp(18px,1.25vw,20px);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--terra)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(18px,4vw,48px);border-bottom:1px solid rgba(42,36,32,.12)}

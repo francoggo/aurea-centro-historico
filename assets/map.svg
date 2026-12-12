@@ -767,7 +767,7 @@
 <circle class="ring" cx="487.1" cy="400.7" r="572.1" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round" style="--i:2"/>
 <g class="ringlab" style="--i:2"><rect x="600.8" y="934.7" width="88" height="32" rx="16" fill="#2A2A2A" opacity=".85"/><text x="644.8" y="957.2" text-anchor="middle" font-size="18" fill="#E6D4BE" font-family="Josefin Sans" letter-spacing=".08em">15 MIN</text></g>
 </g>
-<g class="streets" font-family="EB Garamond,serif" font-style="italic" font-size="22" fill="#4A2E2B" font-weight="600">
+<g class="streets" font-family="Apple Garamond,Garamond,Georgia,serif" font-style="italic" font-size="22" fill="#4A2E2B" font-weight="600">
 <path id="sl0" d="M402.0,473.1 L405.5,472.7 L424.4,456.0 L429.0,451.9 L462.2,422.4 L487.1,400.7 L509.0,383.3" fill="none"/>
 <text dy="-7" paint-order="stroke" stroke="#B28B86" stroke-width="4" stroke-linejoin="round"><textPath href="#sl0" startOffset="50%" text-anchor="middle">Sixto Osuna</textPath></text>
 <path id="sl1" d="M448.7,257.7 L452.2,294.4 L462.2,326.2 L471.6,359.8 L481.6,391.0 L487.1,400.7 L497.3,417.6 L506.4,432.4 L508.9,436.7 L521.9,460.0 L537.6,487.6" fill="none"/>
