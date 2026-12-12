@@ -1,8 +1,9 @@
 # ÁUREA Centro Histórico: reglas para agentes (Hostinger / LiteSpeed / Apache)
 
 AddDefaultCharset utf-8
-AddType text/markdown;charset=utf-8 .md
-AddType text/plain;charset=utf-8 .txt
+# AddDefaultCharset ya agrega charset=utf-8; no repetirlo aquí.
+AddType text/markdown .md
+AddType text/plain .txt
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -19,10 +20,11 @@ AddType text/plain;charset=utf-8 .txt
   </FilesMatch>
 
   # RFC 8288: anunciar el Markdown, llms.txt y el sitemap desde la página de inicio.
+  # Sin comillas: LiteSpeed (Hostinger) copia las \" tal cual al encabezado.
   <FilesMatch "^index\.html$">
-    Header set Link "<https://aureacentrohistorico.mx/index.md>; rel=\"alternate\"; type=\"text/markdown\", <https://aureacentrohistorico.mx/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://aureacentrohistorico.mx/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header set Link "<https://aureacentrohistorico.mx/index.md>; rel=alternate, <https://aureacentrohistorico.mx/llms.txt>; rel=describedby, <https://aureacentrohistorico.mx/sitemap.xml>; rel=sitemap"
   </FilesMatch>
   <FilesMatch "^index\.md$">
-    Header set Link "<https://aureacentrohistorico.mx/>; rel=\"canonical\""
+    Header set Link "<https://aureacentrohistorico.mx/>; rel=canonical"
   </FilesMatch>
 </IfModule>
