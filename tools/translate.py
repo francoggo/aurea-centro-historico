@@ -32,7 +32,10 @@ API = 'https://api-free.deepl.com/v2' if KEY.endswith(':fx') else 'https://api.d
 CACHE_FILE = ROOT / 'i18n' / 'cache.json'
 cache = json.loads(CACHE_FILE.read_text('utf-8')) if CACHE_FILE.exists() else {}
 fixes = json.loads((ROOT / 'i18n' / 'fixes.json').read_text('utf-8')) if (ROOT / 'i18n' / 'fixes.json').exists() else []
+# i18n/overrides.json: {"texto en español": "traducción revisada"} para textos cortos (JS, correo, alt…)
+OVERRIDES = json.loads((ROOT / 'i18n' / 'overrides.json').read_text('utf-8')) if (ROOT / 'i18n' / 'overrides.json').exists() else {}
 stats = {'chars': 0, 'cached': 0}
+used = set()
 
 ATTRS = ['alt', 'aria-label', 'title', 'placeholder', 'tooldescription', 'toolparamdescription', 'data-cap']
 URL_ATTRS = ['src', 'href', 'data-src', 'data-roof', 'data-lb', 'poster']
@@ -60,6 +63,7 @@ def glossary_id():
     """Crea (o reutiliza) el glosario ES→EN de DeepL a partir de i18n/glossary.tsv."""
     tsv = (ROOT / 'i18n' / 'glossary.tsv').read_text('utf-8').strip()
     h = 'glossary:' + hashlib.sha1(tsv.encode()).hexdigest()
+    used.add(h)
     gid = cache.get(h)
     if gid:
         try:
@@ -81,8 +85,11 @@ def translate(texts, html_mode=False):
     out, todo = [None] * len(texts), []
     for i, t in enumerate(texts):
         k = ('h:' if html_mode else 't:') + hashlib.sha1(t.encode()).hexdigest()
+        used.add(k)
         if not t.strip():
             out[i] = t
+        elif t in OVERRIDES:
+            out[i] = OVERRIDES[t]
         elif k in cache:
             out[i] = cache[k]; stats['cached'] += 1
         else:
@@ -107,6 +114,40 @@ def translate(texts, html_mode=False):
     return out
 
 
+TAG = re.compile(r'<[^>]+>')
+
+
+def same_tags(a, b):
+    return sorted(TAG.findall(a)) == sorted(TAG.findall(b))
+
+
+def by_fragments(src):
+    """Traduce solo los textos entre etiquetas: la estructura queda idéntica."""
+    pieces = TAG.split(src); tags = TAG.findall(src)
+    idx = [i for i, x in enumerate(pieces) if re.search(r'[A-Za-zÁÉÍÓÚáéíóúñÑ]{2}', x)]
+    trs = translate([pieces[i].strip() for i in idx])
+    for i, t in zip(idx, trs):
+        p = pieces[i]
+        pieces[i] = p[:len(p) - len(p.lstrip())] + t + p[len(p.rstrip()):]
+    stats['structure'] = stats.get('structure', 0) + 1
+    return ''.join(p + (tags[k] if k < len(tags) else '') for k, p in enumerate(pieces))
+
+
+def safe_html(parts, depth=0):
+    """Traduce bloques HTML con contexto. Si DeepL pierde o inventa etiquetas en un bloque,
+    se traduce ese bloque línea por línea, y si una línea sigue mal, por fragmentos de texto."""
+    out = []
+    for src, tr in zip(parts, translate(parts, html_mode=True)):
+        if same_tags(src, tr):
+            out.append(tr)
+        elif depth == 0 and src.count('\n') > 1:
+            lines = src.split('\n')
+            out.append('\n'.join(safe_html(lines, 1)))
+        else:
+            out.append(by_fragments(src))
+    return out
+
+
 def fix(s):
     for a, b in fixes:
         s = s.replace(a, b)
@@ -122,7 +163,7 @@ def keep(s, store):
     s = re.sub(r'<svg\b.*?</svg>', sub, s, flags=re.S)
     s = re.sub(r'<!-- lang -->.*?<!-- /lang -->', sub, s, flags=re.S)
     # párrafos que ya están en inglés a propósito (lang="en"): se dejan tal cual
-    s = re.sub(r'<p\b[^>]*\blang="en"[^>]*>.*?</p>', sub, s, flags=re.S)
+    s = re.sub(r'<(p|h1|h2|h3|span)\b[^>]*\blang="en"[^>]*>.*?</\1>', sub, s, flags=re.S)
     return s
 
 
@@ -135,10 +176,33 @@ def unkeep(s, store):
     return s
 
 
+VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+TRANSPARENT = {'main', 'body', 'html'}
+
+
 def chunks(body):
-    """Parte el <body> en bloques de primer nivel (cada sección se cachea por separado)."""
-    parts = re.split(r'(?m)^(?=<(?:section|footer|dialog|header|div|main|/main|a|h1|h2|p|ul|ol|address)\b)', body)
-    return [p for p in parts if p]
+    """Parte el <body> en elementos completos de primer nivel (cada uno con sus etiquetas
+    de apertura y cierre), para que DeepL nunca reciba HTML desbalanceado. <main>, </body>
+    y </html> quedan como bloques propios que no se traducen."""
+    out, start, depth = [], 0, 0
+    for m in re.finditer(r'<(/?)([a-zA-Z][\w-]*)[^>]*?(/?)>|<!--.*?-->', body, re.S):
+        if m.group(0).startswith('<!--'):
+            continue
+        closing, name, selfclose = m.group(1) == '/', m.group(2).lower(), m.group(3) == '/'
+        if name in TRANSPARENT:
+            if depth == 0:
+                if start < m.start(): out.append(body[start:m.start()])
+                out.append(m.group(0)); start = m.end()
+            continue
+        if closing:
+            depth -= 1
+        elif name not in VOID and not selfclose:
+            depth += 1
+        if depth == 0:
+            out.append(body[start:m.end()]); start = m.end()
+    if start < len(body):
+        out.append(body[start:])
+    return out
 
 
 def en_url(v, page_map):
@@ -194,7 +258,7 @@ def build_page(page):
     store = []
     body = keep(body, store)
     parts = chunks(body)
-    body = ''.join(translate(parts, html_mode=True))
+    body = ''.join(safe_html(parts))
     body = fix(unkeep(body, store))
     s = head + body
     s = translate_meta(s)
@@ -229,10 +293,26 @@ def build_page(page):
     if 'js/main.js' in s:
         s = re.sub(r'(<script defer src="\.\./js/main\.js[^"]*"></script>)', r'<script defer src="../js/i18n-en.js?v=' + strings_version() + r'"></script>\n\1', s, count=1)
     s = '<!-- Generado por tools/translate.py con DeepL (EN-US). No editar a mano: edita la página en español. -->\n' + s
+    check_structure(src, s, page)
     out = ROOT / 'en' / page
     out.parent.mkdir(exist_ok=True)
     out.write_text(s, 'utf-8')
     print('ok', 'en/' + page)
+
+
+def tag_names(doc):
+    from collections import Counter
+    return Counter(m.group(1) + m.group(2).lower() for m in re.finditer(r'<(/?)([a-zA-Z][\w-]*)', doc))
+
+
+def check_structure(es, en, page):
+    """La página en inglés debe tener exactamente las mismas etiquetas que la española
+    (sin contar las que el script añade: hreflang y el script de textos en inglés)."""
+    a, b = tag_names(es), tag_names(en)
+    b['link'] -= 0; b['script'] -= 1 if 'i18n-en.js' in en else 0; b['/script'] -= 1 if 'i18n-en.js' in en else 0
+    diff = {k: b[k] - a[k] for k in set(a) | set(b) if b[k] != a[k]}
+    if diff:
+        raise SystemExit(f'en/{page}: la estructura HTML no coincide con la versión en español: {diff}')
 
 
 _sv = None
@@ -249,7 +329,7 @@ def build_strings():
         # Las llaves {x} se protegen como etiquetas para que DeepL no las traduzca.
         prot = [re.sub(r'\{(\w+)\}', r'<x-keep data-v="\1"></x-keep>', x) for x in lst]
         res = translate(prot, html_mode=True)
-        return {x: fix(re.sub(r'<x-keep data-v="(\w+)"></x-keep>', r'{\1}', r)) for x, r in zip(lst, res)}
+        return {x: OVERRIDES.get(x) or fix(re.sub(r'<x-keep data-v="(\w+)"></x-keep>', r'{\1}', r)) for x, r in zip(lst, res)}
     js = tr_list(data['js'], False)
     (ROOT / 'js' / 'i18n-en.js').write_text(
         '/* Generado por tools/translate.py con DeepL (EN-US). No editar a mano: edita i18n/strings.json. */\n'
@@ -266,5 +346,7 @@ if __name__ == '__main__':
             build_page(p)
     finally:
         if not DRY:
+            cache = {k: v for k, v in cache.items() if k in used}
             CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True) + '\n', 'utf-8')
-    print(f"DeepL: {stats['chars']} caracteres nuevos, {stats['cached']} desde caché" + (' (dry-run)' if DRY else ''))
+    print(f"DeepL: {stats['chars']} caracteres nuevos, {stats['cached']} desde caché, "
+          f"{stats.get('structure', 0)} bloques re-traducidos por fragmentos" + (' (dry-run)' if DRY else ''))
