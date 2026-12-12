@@ -56,7 +56,7 @@ function tool_data(string $name): ?array {
                 'tagline' => 'More than a home, a story.',
                 'residences' => ['count' => 31, 'floorPlanDesigns' => 13, 'bedrooms' => '1 a 2', 'maxAreaM2' => 95],
                 'amenities' => ['Access & Concierge', 'Outdoor & Social Zone', 'Coffee Station', 'Roof & Experiences'],
-                'dossier' => 'Se solicita en ' . $base . '#dossier con WhatsApp y correo; el usuario envía el formulario.',
+                'dossier' => 'Se solicita en ' . $base . '#dossier con nombre, WhatsApp y correo; el usuario envía el formulario.',
                 'pages' => [
                     'home' => $base, 'markdown' => $base . 'index.md', 'llms' => $base . 'llms.txt',
                     'about' => $base . 'nosotros.html', 'contact' => $base . 'contacto.html',

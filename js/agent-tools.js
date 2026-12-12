@@ -70,7 +70,7 @@
     execute: async () => {
       const btn = document.getElementById('dossierBtn');
       if (btn) btn.click();
-      return text({ opened: Boolean(btn), note: 'El usuario debe completar WhatsApp y correo para recibir el dossier.' });
+      return text({ opened: Boolean(btn), note: 'El usuario debe completar nombre, WhatsApp y correo para recibir el dossier.' });
     }
   });
   };

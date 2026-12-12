@@ -289,26 +289,26 @@
   $('#poi').addEventListener('mouseleave', () => setPoi(null));
 
   /* ---------- dossier: WhatsApp y correo obligatorios ---------- */
-  // URL del servicio que envía el dossier por correo (p. ej. Formspree, EmailJS o un backend propio).
-  const DOSSIER_ENDPOINT = '';
+  // api/dossier.php manda cada solicitud a info@aureacentrohistorico.mx.
+  const DOSSIER_ENDPOINT = 'api/dossier.php';
   const dm = $('#dossierModal'), dform = $('#dossierForm'), dnote = $('#dossierNote');
   $('#dossierBtn').addEventListener('click', () => { dnote.textContent = ''; dm.showModal(); });
   $('#dmX').addEventListener('click', () => dm.close());
   closeOnBackdrop(dm);
   dform.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const tel = dform.whatsapp.value.replace(/\D/g, ''), mail = dform.email.value.trim();
-    const telOk = tel.length >= 10, mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
-    dform.whatsapp.classList.toggle('is-bad', !telOk); dform.email.classList.toggle('is-bad', !mailOk);
-    if (!telOk || !mailOk) { dnote.textContent = 'Escribe un WhatsApp de 10 dígitos y un correo válido.'; return; }
+    const name = dform.nombre.value.trim(), tel = dform.whatsapp.value.replace(/\D/g, ''), mail = dform.email.value.trim();
+    const nameOk = name.length >= 2, telOk = tel.length >= 10, mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
+    dform.nombre.classList.toggle('is-bad', !nameOk); dform.whatsapp.classList.toggle('is-bad', !telOk); dform.email.classList.toggle('is-bad', !mailOk);
+    if (!nameOk || !telOk || !mailOk) { dnote.textContent = 'Escribe tu nombre, un WhatsApp de 10 dígitos y un correo válido.'; return; }
     if (!DOSSIER_ENDPOINT) { dnote.textContent = 'El envío no está disponible en este momento.'; return; }
     dnote.textContent = 'Enviando…';
     try {
-      // text/plain evita la verificación previa (CORS) que Apps Script no soporta; el servidor parsea el JSON.
-      const r = await fetch(DOSSIER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ whatsapp: tel, email: mail, origen: 'dossier ÁUREA' }) });
-      const res = await r.json();
+      const r = await fetch(DOSSIER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: name, whatsapp: tel, email: mail, empresa: dform.empresa.value, origen: 'dossier ÁUREA' }) });
+      const res = await r.json().catch(() => ({}));
+      if (r.status === 429) { dnote.textContent = 'Recibimos varias solicitudes desde tu conexión. Intenta más tarde o escríbenos por WhatsApp.'; return; }
       if (!r.ok || !res.ok) throw new Error(res.error || 'HTTP ' + r.status);
-      dform.reset(); dnote.textContent = '¡Listo! Te enviaremos el dossier a tu correo.';
+      dform.reset(); dnote.textContent = '¡Listo! Recibimos tus datos; te enviaremos el dossier a tu correo.';
     } catch (err) { dnote.textContent = 'No pudimos enviarlo. Intenta de nuevo en unos minutos.'; }
   });
 })();
