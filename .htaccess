@@ -5,6 +5,7 @@ AddDefaultCharset utf-8
 AddType text/markdown .md
 AddType text/plain .txt
 AddType application/json .json
+AddType font/woff2 .woff2
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -15,6 +16,10 @@ AddType application/json .json
 </IfModule>
 
 <IfModule mod_headers.c>
+  # Fuentes propias: cambian muy poco, se cachean 30 días.
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
   # La respuesta de la página de inicio depende del encabezado Accept.
   <FilesMatch "^(index\.html|index\.md)$">
     Header append Vary Accept
