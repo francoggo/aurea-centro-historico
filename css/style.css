@@ -389,6 +389,8 @@ legend{width:100%;margin-bottom:8px}
 
 /* ===== propuesta PSD ===== */
 .sage-d{background:var(--sage-d);color:#fff}
+/* presentación: un solo verde, el tono interior (sin la capa del árbol) */
+#memoria{background:#88896D}
 
 /* memoria de Áurea */
 .bola{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,90px);align-items:center}
