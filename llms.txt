@@ -6,6 +6,10 @@
 
 - [Inicio (versión HTML)](https://aureacentrohistorico.mx/): sitio completo con modelos, ubicación, galería y acceso al dossier.
 - [Versión en Markdown](https://aureacentrohistorico.mx/index.md): el mismo contenido de inicio en texto plano, optimizado para agentes.
+- [Nosotros](https://aureacentrohistorico.mx/nosotros.html): quién desarrolla ÁUREA (R+G) y la historia del edificio.
+- [Contacto](https://aureacentrohistorico.mx/contacto.html): teléfono, WhatsApp y dirección.
+- [Aviso de privacidad](https://aureacentrohistorico.mx/aviso-de-privacidad.html): tratamiento de los datos del formulario del dossier.
+- [Términos de uso](https://aureacentrohistorico.mx/terminos.html): carácter informativo del sitio y uso del contenido.
 - [Sitemap](https://aureacentrohistorico.mx/sitemap.xml): URLs del sitio.
 
 ## Secciones de la página de inicio

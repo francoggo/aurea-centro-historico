@@ -1,0 +1,16 @@
+/* Páginas de texto de ÁUREA (nosotros, contacto, legales) */
+:root{--cream:#FFF5EA;--ink:#2A2420;--dark:#2A2A2A;--gold:#C9A85C;--terra:#B4530F;--mauve-d:#8F6A66}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'EB Garamond',Garamond,Georgia,serif;font-size:clamp(18px,1.25vw,20px);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--terra)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(18px,4vw,48px);border-bottom:1px solid rgba(42,36,32,.12)}
+.top img{width:170px;height:auto;display:block}
+.top a{font-family:'Josefin Sans',system-ui,sans-serif;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:clamp(36px,6vw,80px) 22px}
+h1{font-weight:400;font-size:clamp(34px,4.5vw,52px);line-height:1.1;margin:0 0 .6em}
+h2{font-family:'Josefin Sans',system-ui,sans-serif;font-weight:500;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--mauve-d);margin:2.2em 0 .6em}
+.meta{color:var(--mauve-d);font-style:italic}
+.foot{background:var(--dark);color:var(--cream);text-align:center;padding:36px 22px;font-size:15px}
+.foot a{color:var(--cream)}
+.foot nav{margin-bottom:10px}
