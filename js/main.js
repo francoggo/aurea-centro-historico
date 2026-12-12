@@ -3,7 +3,7 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const WA = '526692528566';
+  const WA = '526692494147';
   const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 
   /* ---------- preloader ---------- */
