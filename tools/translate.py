@@ -20,7 +20,7 @@ Qué hace:
 
 Solo usa la biblioteca estándar de Python 3.
 """
-import hashlib, html, json, os, re, sys, urllib.parse, urllib.request
+import hashlib, html, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,7 +43,7 @@ EN_LINK_RELS = ('canonical', 'about', 'terms-of-service', 'privacy-policy')
 
 
 # ---------------------------------------------------------------- DeepL
-def deepl(path, data=None, method='POST', form=True):
+def deepl(path, data=None, method='POST', form=True, raw=False):
     body = None
     headers = {'Authorization': 'DeepL-Auth-Key ' + KEY}
     if data is not None:
@@ -54,22 +54,38 @@ def deepl(path, data=None, method='POST', form=True):
             body = json.dumps(data).encode()
             headers['Content-Type'] = 'application/json'
     req = urllib.request.Request(API + path, data=body, headers=headers, method=method)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        raw = r.read()
-        return json.loads(raw) if raw else {}
+    if raw:
+        req.add_header('Accept', 'text/tab-separated-values')
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            body = r.read()
+    except urllib.error.HTTPError as e:
+        why = {403: 'clave de DeepL inválida', 456: 'límite de DeepL alcanzado (caracteres o glosarios)'}.get(e.code, '')
+        raise SystemExit(f'DeepL respondió {e.code} en {method} {path}: {why} {e.read()[:300]!r}')
+    if raw:
+        return body.decode('utf-8')
+    return json.loads(body) if body else {}
 
 
 def glossary_id():
-    """Crea (o reutiliza) el glosario ES→EN de DeepL a partir de i18n/glossary.tsv."""
+    """Reutiliza el glosario ES→EN "aurea-es-en" de DeepL; lo reemplaza solo si cambió
+    i18n/glossary.tsv. El plan gratis de DeepL no permite acumular glosarios, así que
+    nunca se crea uno nuevo sin borrar antes el anterior."""
     tsv = (ROOT / 'i18n' / 'glossary.tsv').read_text('utf-8').strip()
     h = 'glossary:' + hashlib.sha1(tsv.encode()).hexdigest()
     used.add(h)
     gid = cache.get(h)
-    if gid:
-        try:
-            deepl('/glossaries/' + gid, method='GET'); return gid
-        except Exception:
-            pass
+    mine = [g for g in deepl('/glossaries', method='GET').get('glossaries', []) if g.get('name') == 'aurea-es-en']
+    if gid and any(g['glossary_id'] == gid for g in mine):
+        return gid
+    want = len([l for l in tsv.splitlines() if l.strip()])
+    for g in mine:
+        if not gid and g.get('entry_count') == want:
+            entries = deepl(f"/glossaries/{g['glossary_id']}/entries", method='GET', raw=True).strip()
+            if sorted(entries.splitlines()) == sorted(tsv.splitlines()):
+                cache[h] = g['glossary_id']; return g['glossary_id']
+    for g in mine:  # el glosario cambió: se borra el anterior antes de crear el nuevo
+        deepl('/glossaries/' + g['glossary_id'], method='DELETE')
     g = deepl('/glossaries', {'name': 'aurea-es-en', 'source_lang': 'es', 'target_lang': 'en',
                               'entries': tsv, 'entries_format': 'tsv'})
     cache[h] = g['glossary_id']
@@ -346,7 +362,7 @@ if __name__ == '__main__':
             build_page(p)
     finally:
         if not DRY:
-            cache = {k: v for k, v in cache.items() if k in used}
+            cache = {k: v for k, v in cache.items() if k in used or k.startswith('glossary:')}
             CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True) + '\n', 'utf-8')
     print(f"DeepL: {stats['chars']} caracteres nuevos, {stats['cached']} desde caché, "
           f"{stats.get('structure', 0)} bloques re-traducidos por fragmentos" + (' (dry-run)' if DRY else ''))
