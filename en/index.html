@@ -44,17 +44,17 @@
     <img src="../assets/img/logo-color.webp" alt="ÁUREA Centro Histórico" width="218" height="68">
   </a>
   <nav class="nav" id="nav" aria-label="Home">
-    <a href="#inicio">Home •</a>
-    <a href="#historia">Áurea's Story •</a>
-    <a href="#modelos">Models</a><i aria-hidden="true"> •</i>
-    <a href="#ubicacion">Location</a>
-    <a href="#dossier">• Brochure •</a>
+    <a href="#inicio">Home</a><i aria-hidden="true">•</i>
+    <a href="#historia">Áurea's Story</a><i aria-hidden="true">•</i>
+    <a href="#modelos">Models</a><i aria-hidden="true">•</i>
+    <a href="#ubicacion">Location</a><i aria-hidden="true">•</i>
+    <a href="#dossier">Brochure</a><i aria-hidden="true">•</i>
   </nav>
   <!-- lang --><div class="lang" translate="no" aria-label="Language / Idioma"><a class="lang__opt" href="../" hreflang="es" lang="es">ES</a><span class="lang__opt is-on" aria-current="true">EN</span></div><!-- /lang -->
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
 </header>
 
-<main></main>
+<main>
 <section class="hero panel" id="inicio">
   <div class="hero__media" id="heroMedia">
     <picture><source media="(max-width: 767px)" srcset="../assets/img/hero-mobile.webp" type="image/webp"><img class="hero__img hero__img--bw" src="../assets/img/hero.webp" width="1920" height="1079" alt="Nighttime rendering of ÁUREA Centro Histórico: Art Deco building with a green roof" fetchpriority="high"></picture>
@@ -62,7 +62,7 @@
     <div class="hero__shade"></div>
   </div>
   <div class="hero__content">
-    <h1 class="hero__title"><span>More than a home—</span><em>a story.</em></h1>
+    <h1 class="hero__title" lang="en"><span>More than a home,</span> <em>a story.</em></h1>
     <p class="hero__sub">A boutique residential experience in the Historic Center of Mazatlán</p>
     <div class="hero__cta">
       <a class="btn btn--gold" href="#modelos">Explore floor plans</a>
@@ -86,7 +86,7 @@
     <div class="memoria__text reveal">
       <img class="memoria__logo" src="../assets/img/logo-light.webp" alt="ÁUREA Centro Histórico" width="352" height="111" loading="lazy" decoding="async">
       <p><em>ÁUREA Centro Histórico</em> was born from the desire to breathe new life into a historic space, restoring its architectural essence and transforming it into a residential development where the past and the present coexist in harmony. We seek to create a unique living experience, in which architecture, art, design, and every detail come together to shape a place with its own identity.</p>
-      <p class="memoria__quote">We have restored an imposing <strong>Art Deco</strong> structure, not only to preserve its façade and spirit, but to elevate it to the status of a livable work of art.</p>
+      <p class="memoria__quote">We are restoring an imposing <strong>Art Deco</strong> structure, not only to preserve its façade and spirit, but to elevate it to the status of a livable work of art.</p>
     </div>
   </div>
 
@@ -103,26 +103,26 @@
         <p class="ubi__star" lang="en"><span aria-hidden="true">✦</span> <em>The only Centro Histórico in Mexico with a direct connection to the beach.</em></p>
         <p lang="en">A place where time seems to move slower. Between streets filled with history, architecture, plazas, and the nearby sea, the Historic Center preserves the essence of a Mazatlán to be enjoyed without rush.</p>
         <p class="ubi__addr">Niños Héroes · Sixto Osuna<br>Historic Center, Mazatlán, Sinaloa</p>
-        <a class="btn btn--gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ni%C3%B1os+H%C3%A9roes+y+Sixto+Osuna%2C+Centro+Hist%C3%B3rico%2C+Mazatl%C3%A1n">Directions</a>
+        <a class="btn btn--gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ni%C3%B1os+H%C3%A9roes+y+Sixto+Osuna%2C+Centro+Hist%C3%B3rico%2C+Mazatl%C3%A1n">How to Get There</a>
       </div>
     </div>
     <div class="ubi__right reveal">
-      <div class="map" id="map"></div></div></div></section>
+      <div class="map" id="map">
 <p class="map__hint" aria-hidden="true">Swipe to explore →</p>
 <div class="mapsvg" id="mapsvg" data-src="../assets/map.svg?v=2" style="aspect-ratio:1000/1081" role="img" aria-label="Map of the Historic Center of Mazatlán: ÁUREA at the intersection of Niños Héroes and Sixto Osuna, with walking times to points of interest."></div>
-      
+      </div>
       <ul class="poi-list" id="poi">
-        <li data-poi="plazuela"><b>3</b> min from <span>Plazuela Machado</span></li>
+        <li data-poi="plazuela"><b>3</b> min <span>Plazuela Machado</span></li>
         <li data-poi="teatro"><b>4</b> min <span>Ángela Peralta Theater</span></li>
         <li data-poi="olas"><b>4</b> min <span>Olas Altas</span></li>
         <li data-poi="catedral"><b>8</b> min <span>Cathedral</span></li>
         <li data-poi="mercado"><b>11</b> min <span>Market</span></li>
-        <li data-poi="centenario"><b>14</b> min <span>Centennial Promenade</span></li>
+        <li data-poi="centenario"><b>14</b> min <span>Centenario Promenade</span></li>
         <li data-poi="observatorio"><b>16</b> min <span>1873 Observatory</span></li>
       </ul>
-    
-  
-
+    </div>
+  </div>
+</section>
 
 <section class="panel terra grain" id="historia">
   <div class="wrap bola">
@@ -159,10 +159,10 @@
   <div class="wrap">
     <header class="sec-head sec-head--light reveal"><h2 class="ovw__title" lang="en">The Overview</h2></header>
     <ul class="ovw__facts reveal" aria-label="ÁUREA by the Numbers">
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 3h24v26H4zM17 8.5a1.5 1.5 0 1 0 .1 0M16 12l-3 6h3l-2 8M16 12l2 6 3 2M16 18l3 8"/></svg><span><b data-count="2"> 2</b> entrances</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 3h24v26H4zM17 8.5a1.5 1.5 0 1 0 .1 0M16 12l-3 6h3l-2 8M16 12l2 6 3 2M16 18l3 8"/></svg><span><b data-count="2"> 2</b> entries</span></li>
       <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28h25V12h-6v5h-6v5h-6v6M5 17 15 7M10 6h6v6"/></svg><span><b data-count="4"> 4</b> levels</span></li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 29V4h20v25M3 29h26M11 9h3M18 9h3M11 15h3M18 15h3M11 21h3M18 21h3"/></svg><span><b data-count="31"> 31</b> residences</span></li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 6 3.5v7L16 17l-6-3.5v-7zM10 13.500 4 17v7l6 3.5 6-3.5v-7M22 13.500l6 3.5v7l-6 3.500-6-3.500"/></svg><span><b data-count="13"> 13 unit</b> types</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 29V4h20v25M3 29h26M11 9h3M18 9h3M11 15h3M18 15h3M11 21h3M18 21h3"/></svg><span><b data-count="31">31</b> residences</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 6 3.5v7L16 17l-6-3.5v-7zM10 13.500 4 17v7l6 3.5 6-3.5v-7M22 13.500l6 3.5v7l-6 3.500-6-3.500"/></svg><span><b data-count="13"> 13</b> types</span></li>
       <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3h18v26H5zM9 29V10h10v19M14 10v19M11 7l1.5-2L14 7M16 5l1.5 2L19 5M27 14v.1M27 19v.1"/></svg><span>Elevator</span></li>
     </ul>
     <div class="ovw__tabs reveal" role="group" aria-label="View project">
@@ -171,15 +171,16 @@
     </div>
     <div class="ovw__media reveal">
       <div data-ov-pane="video">
-        <figure class="ovw__video"><img src="../assets/img/d-facade.webp" width="1280" height="783" alt="Rendering of the Restored ÁUREA Centro Histórico" loading="lazy" decoding="async"><figcaption><small>Video Coming Soon</small></figcaption></figure>
+        <figure class="ovw__video"><img src="../assets/img/d-facade.webp" width="1280" height="783" alt="Rendering of the Restored ÁUREA Centro Histórico" loading="lazy" decoding="async"><figcaption><em>video</em><small>Coming Soon</small></figcaption></figure>
       </div>
       <div data-ov-pane="compare" hidden>
     <div class="compare" id="compare" aria-label="Comparison: Original building and ÁUREA rendering">
       <img src="../assets/img/d-facade.webp" width="1280" height="783" alt="Rendering of the Restored ÁUREA Centro Histórico" loading="lazy" draggable="false">
-      <div class="compare__before"><img src="../assets/img/concept-photo.webp" width="697" height="451" alt="Original building before the renovation" loading="lazy" draggable="false"></div><span class="compare__tag compare__tag--r">Yesterday ÁUREA</span>
+      <div class="compare__before"><img src="../assets/img/concept-photo.webp" width="697" height="451" alt="Original building before the renovation" loading="lazy" draggable="false"></div>
+      <span class="compare__tag compare__tag--l">Before</span><span class="compare__tag compare__tag--r">ÁUREA</span>
       <div class="compare__handle" id="compareHandle" role="slider" tabindex="0" aria-label="Sliding between the original building and ÁUREA" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
     </div>
-    <p class="compare__note">Drag to compare. Project images are for illustrative purposes only.</p>
+    <p class="compare__note">Drag to compare. The project images are for illustrative purposes only.</p>
       </div>
     </div>
   </div>
@@ -213,7 +214,7 @@
         </div>
         <div class="pane" data-pane="coffee">
           <img src="../assets/img/d-coffee.webp" width="1600" height="690" alt="Coffee Station by ÁUREA Café" loading="lazy" decoding="async">
-          <div class="pane__txt"><h3>Coffee Station.</h3><p>The perfect pause before heading outdoors. This corner combines carefully selected coffee beans with an unobstructed view of the city, serving as a natural transition to the light of the terrace.</p></div>
+          <div class="pane__txt"><h3>Coffee Station.</h3><p>The perfect break before heading outside. This corner combines carefully selected coffee beans with an unobstructed view of the city, serving as a natural transition to the light of the terrace.</p></div>
         </div>
         <div class="pane" data-pane="roof">
           <img src="../assets/img/d-roof.webp" width="1600" height="1004" alt="Terrace with a fire pit and sunset" loading="lazy" id="roofImg">
@@ -230,9 +231,9 @@
 
     <ul class="mosaic reveal" aria-label="Gallery">
       <li><button data-lb="../assets/img/d-stairs.webp" data-cap="The staircase and its collection of vintage photographs"><img src="../assets/img/d-stairs.webp" width="1600" height="1067" alt="Staircase with a collection of vintage photographs" loading="lazy" decoding="async"></button></li>
-      <li><button data-lb="../assets/img/d-jacuzzi.webp" data-cap="Patio Spa"><img src="../assets/img/d-jacuzzi.webp" width="1600" height="705" alt="Jacuzzi in the backyard" loading="lazy" decoding="async"></button></li>
+      <li><button data-lb="../assets/img/d-jacuzzi.webp" data-cap="Courtyard spa"><img src="../assets/img/d-jacuzzi.webp" width="1600" height="705" alt="Jacuzzi in the courtyard" loading="lazy" decoding="async"></button></li>
       <li><button data-lb="../assets/img/d-hallway.webp" data-cap="Corridors with latticework and natural light"><img src="../assets/img/d-hallway.webp" width="1600" height="1111" alt="Corridor with latticework" loading="lazy" decoding="async"></button></li>
-      <li><button data-lb="../assets/img/d-patio.webp" data-cap="Backyard and Social Life"><img src="../assets/img/d-patio.webp" width="1600" height="728" alt="Patio with diners" loading="lazy" decoding="async"></button></li>
+      <li><button data-lb="../assets/img/d-patio.webp" data-cap="Courtyard and social life"><img src="../assets/img/d-patio.webp" width="1600" height="728" alt="Courtyard with diners" loading="lazy" decoding="async"></button></li>
       <li><button data-lb="../assets/img/d-bikes.webp" data-cap="Bicycle Station"><img src="../assets/img/d-bikes.webp" width="1600" height="727" alt="Bicycle Station" loading="lazy" decoding="async"></button></li>
       <li><button data-lb="../assets/img/d-lobby1.webp" data-cap="Lobby and elevator"><img src="../assets/img/d-lobby1.webp" width="956" height="1089" alt="Lobby with an elevator" loading="lazy" decoding="async"></button></li>
     </ul>
@@ -275,14 +276,14 @@
         </div>
       </div>
     </div>
-    <p class="cards__empty" id="cardsEmpty" hidden>There are no listings matching these criteria. Expand the search area.</p>
+    <p class="cards__empty" id="cardsEmpty" hidden>No models match these filters. Try a larger size.</p>
 
     <header class="sec-head sec-head--sm reveal">
       <h3>Interiors</h3>
     </header>
     <ul class="interiors reveal">
       <li><button data-lb="../assets/img/d-residencias.webp" data-cap="Entryway"><img src="../assets/img/d-residencias.webp" width="1600" height="1160" alt="Entryway with a marble and wood console table" loading="lazy" decoding="async"></button></li>
-      <li><button data-lb="../assets/img/d-living.webp" data-cap="Room"><img src="../assets/img/d-living.webp" width="1178" height="1500" alt="Living room with rattan armchairs" loading="lazy" decoding="async"></button></li>
+      <li><button data-lb="../assets/img/d-living.webp" data-cap="Living room"><img src="../assets/img/d-living.webp" width="1178" height="1500" alt="Living room with rattan armchairs" loading="lazy" decoding="async"></button></li>
       <li><button data-lb="../assets/img/d-bedroom.webp" data-cap="Bedroom"><img src="../assets/img/d-bedroom.webp" width="1143" height="1500" alt="Bedroom with a mosaic floor" loading="lazy" decoding="async"></button></li>
       <li><button data-lb="../assets/img/d-kitchen.webp" data-cap="Kitchen"><img src="../assets/img/d-kitchen.webp" width="1178" height="1500" alt="Kitchen with wood and red marble" loading="lazy" decoding="async"></button></li>
       <li><button data-lb="../assets/img/d-dining.webp" data-cap="Dining Room"><img src="../assets/img/d-dining.webp" width="1178" height="1500" alt="Bright dining room" loading="lazy" decoding="async"></button></li>
@@ -303,12 +304,12 @@
     <figure class="dos__poster reveal"><img src="../assets/img/d-facade.webp" width="1280" height="783" alt="ÁUREA Centro Histórico, facade rendering" loading="lazy" decoding="async"></figure>
   </div>
 </section>
-
+</main>
 
 <footer class="footer" id="contacto">
   <img src="../assets/img/logo-light.webp" alt="ÁUREA Centro Histórico" width="220" height="69">
-  <p class="footer__tag">More than a home—<em>a story.</em></p>
-  <p class="footer__by">By R+G · Construction Company · Developments · Real Estate</p>
+  <p class="footer__tag" lang="en">More than a home, <em>a story.</em></p>
+  <p class="footer__by">By R+G · Construction Company · Development Projects · Real Estate</p>
   <p class="footer__contact">
     <a href="tel:+526692494147">+52 669 249 4147</a>
     ·
@@ -321,7 +322,7 @@
     · <a href="contacto.html" title="Contact · Contact">Contact</a>
     · <a href="aviso-de-privacidad.html" rel="privacy-policy" title="Privacy Policy · Privacy Notice">Privacy Notice</a>
     · <a href="terminos.html" rel="terms-of-service" title="Terms of Use · Terms of Use">Terms of Use</a>
-    · <a href="../llms.txt">Information for Agents</a>
+    · <a href="../llms.txt">Info for AI Agents</a>
   </nav>
   <p class="footer__legal">All images on this site are for illustrative purposes only. Floor areas, finishes, and specifications are subject to change and official approval.</p>
   <p class="footer__legal footer__credits">Photographs of the Historic Center: Dennis Sylvester Hurd, via Wikimedia Commons (public domain / CC0). Map data © OpenStreetMap contributors.</p>
@@ -351,7 +352,7 @@
     <h3 class="form__title" id="dmTitle">Get the brochure—<small>we’ll send it to your email</small></h3>
     <label>Name<input name="nombre" toolparamdescription="Username" type="text" required autocomplete="name" maxlength="80" placeholder="Your name"></label>
     <label>WhatsApp <input name="whatsapp" toolparamdescription="User&#x27;s WhatsApp number, 10 digits" type="tel" inputmode="tel" required autocomplete="tel" placeholder="10 digits"></label>
-    <label>Email <input name="email" toolparamdescription="The user&#x27;s email address where the brochure is sent" type="email" required autocomplete="email" placeholder="tu@correo.com"></label>
+    <label>Email <input name="email" toolparamdescription="The user&#x27;s email address where the brochure is sent" type="email" required autocomplete="email" placeholder="you@email.com"></label>
     <label class="hp" aria-hidden="true">Company<input name="empresa" toolparamdescription="Do not fill: it must remain empty" type="text" tabindex="-1" autocomplete="off"></label>
     <button class="btn btn--dark" type="submit">Send brochure</button>
     <p class="form__note" id="dossierNote" role="status"></p>
@@ -367,7 +368,8 @@
 <script defer src="../js/vendor/gsap.min.js"></script>
 <script defer src="../js/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../js/vendor/lenis.min.js"></script>
-<script defer src="../js/i18n-en.js?v=69897ff9"></script>
+<script defer src="../js/i18n-en.js?v=ef39b86c"></script>
 <script defer src="../js/main.js?v=8"></script>
 <script defer src="../js/agent-tools.js"></script>
-
+</body>
+</html>

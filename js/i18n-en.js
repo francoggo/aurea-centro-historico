@@ -1,7 +1,7 @@
 /* Generado por tools/translate.py con DeepL (EN-US). No editar a mano: edita i18n/strings.json. */
 window.I18N = {
  "Sala / comedor": "Living / dining room",
- "Sala": "Room",
+ "Sala": "Living room",
  "Comedor": "Dining Room",
  "Cocina": "Kitchen",
  "Área de lavado": "Laundry area",
@@ -15,12 +15,12 @@ window.I18N = {
  "1.5 baños": "1.5 bathrooms",
  "2 baños": "2 bathrooms",
  "3.5 baños": "3.5 bathrooms",
- "Plano del modelo {modelo}": "Model drawing {modelo}",
- "Hola, quiero la ficha técnica del modelo {modelo} ({m2} m²) de ÁUREA Centro Histórico.": "Hello, I would like the technical specifications for the model {modelo} ({m2} m²) at ÁUREA Centro Histórico.",
+ "Plano del modelo {modelo}": "{modelo} floor plan",
+ "Hola, quiero la ficha técnica del modelo {modelo} ({m2} m²) de ÁUREA Centro Histórico.": "Hi, I'd like the spec sheet for the {modelo} model ({m2} m²) at ÁUREA Centro Histórico.",
  "Escribe tu nombre, un WhatsApp de 10 dígitos y un correo válido.": "Enter your name, a 10-digit WhatsApp number, and a valid email address.",
- "El envío no está disponible en este momento.": "Shipping is not available at this time.",
+ "El envío no está disponible en este momento.": "Submissions aren't available right now.",
  "Enviando…": "Sending…",
- "Recibimos varias solicitudes desde tu conexión. Intenta más tarde o escríbenos por WhatsApp.": "We've received several requests from your device. Please try again later or message us on WhatsApp.",
+ "Recibimos varias solicitudes desde tu conexión. Intenta más tarde o escríbenos por WhatsApp.": "We've received several requests from your connection. Please try again later or message us on WhatsApp.",
  "¡Listo! Te enviamos el dossier a tu correo. Si no lo ves, revisa tu carpeta de spam.": "All done! We've sent the brochure to your email. If you don't see it, check your spam folder.",
  "No pudimos enviarlo. Intenta de nuevo en unos minutos.": "We weren't able to send it. Please try again in a few minutes."
 };
