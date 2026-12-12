@@ -2,18 +2,39 @@
 /**
  * ÁUREA Centro Histórico: solicitudes del dossier.
  *
- * Recibe el formulario del dossier (nombre, WhatsApp y correo) y manda un aviso
- * a info@aureacentrohistorico.mx con los datos. Usa mail() del hosting de
- * Hostinger, así que no guarda contraseñas en el código.
+ * Por cada solicitud del formulario (nombre, WhatsApp y correo):
+ *   1. Avisa a info@aureacentrohistorico.mx con los datos (Reply-To: la persona).
+ *   2. Envía a la persona un correo con el enlace de descarga del dossier.
  *
- * Protección contra spam: campo trampa ("empresa"), origen del sitio y un
- * límite de envíos por IP.
+ * Envío: SMTP autenticado de Hostinger con PHPMailer (api/lib/PHPMailer).
+ * Las credenciales NUNCA van en este repositorio. Se leen, en este orden, de:
+ *   a) variables de entorno SMTP_USERNAME y SMTP_PASSWORD, o
+ *   b) el archivo privado /home/<usuario>/domains/aureacentrohistorico.mx/private/smtp.php
+ *      (fuera de public_html; ver SMTP_CONFIG_FILE más abajo), que devuelve:
+ *        <?php return ['username' => 'info@aureacentrohistorico.mx', 'password' => '...'];
+ * Si no hay credenciales, usa mail() del hosting como respaldo y lo anota en el
+ * registro de errores, para no perder solicitudes mientras se configura.
+ *
+ * Anti-spam: campo trampa ("empresa"), solo desde el propio sitio, máximo 5
+ * envíos por hora por IP y máximo 2 dossieres por día al mismo correo.
  */
 
-const TO_EMAIL   = 'info@aureacentrohistorico.mx';
-const FROM_EMAIL = 'info@aureacentrohistorico.mx';
-const SITE_HOST  = 'aureacentrohistorico.mx';
-const MAX_PER_HOUR = 5;
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception as MailException;
+
+require __DIR__ . '/lib/PHPMailer/Exception.php';
+require __DIR__ . '/lib/PHPMailer/PHPMailer.php';
+require __DIR__ . '/lib/PHPMailer/SMTP.php';
+
+const SITE_HOST   = 'aureacentrohistorico.mx';
+const INFO_EMAIL  = 'info@aureacentrohistorico.mx';
+const FROM_NAME   = 'ÁUREA Centro Histórico';
+const SMTP_HOST   = 'smtp.hostinger.com';
+const SMTP_PORT   = 465;
+const DOSSIER_URL = 'https://aureacentrohistorico.mx/assets/dossier/Dossier-AUREA-Centro-Historico.pdf';
+const WHATSAPP    = '+52 669 249 4147';
+const MAX_PER_IP_HOUR    = 5;
+const MAX_PER_EMAIL_DAY  = 2;
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -25,6 +46,50 @@ function reply(int $code, array $body): void {
     exit;
 }
 
+/** Contador simple en el directorio temporal del servidor; true si ya se alcanzó el límite. */
+function over_limit(string $key, int $max): bool {
+    $file = sys_get_temp_dir() . '/aurea_' . hash('sha256', $key);
+    $count = (int)@file_get_contents($file);
+    if ($count >= $max) return true;
+    @file_put_contents($file, (string)($count + 1), LOCK_EX);
+    return false;
+}
+
+/** Credenciales SMTP desde variables de entorno o desde el archivo privado fuera de public_html. */
+function smtp_credentials(): ?array {
+    $user = getenv('SMTP_USERNAME') ?: '';
+    $pass = getenv('SMTP_PASSWORD') ?: '';
+    if ($user !== '' && $pass !== '') return ['username' => $user, 'password' => $pass];
+    $file = dirname(rtrim($_SERVER['DOCUMENT_ROOT'] ?? __DIR__ . '/..', '/')) . '/private/smtp.php';
+    if (is_readable($file)) {
+        $cfg = include $file;
+        if (is_array($cfg) && !empty($cfg['username']) && !empty($cfg['password'])) return $cfg;
+    }
+    return null;
+}
+
+/** Crea un mensaje listo para enviar por SMTP (o por mail() si aún no hay credenciales). */
+function new_mail(?array $cred): PHPMailer {
+    $m = new PHPMailer(true);
+    $m->CharSet = PHPMailer::CHARSET_UTF8;
+    $m->Encoding = PHPMailer::ENCODING_BASE64;
+    if ($cred) {
+        $m->isSMTP();
+        $m->Host = SMTP_HOST;
+        $m->Port = SMTP_PORT;
+        $m->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+        $m->SMTPAuth = true;
+        $m->Username = $cred['username'];
+        $m->Password = $cred['password'];
+        $m->Timeout = 15;
+    } else {
+        $m->isMail();
+    }
+    $m->setFrom(INFO_EMAIL, FROM_NAME);
+    $m->Sender = INFO_EMAIL;
+    return $m;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     reply(405, ['ok' => false, 'error' => 'metodo']);
@@ -32,57 +97,87 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 // Solo desde el propio sitio (el navegador manda Origin en los POST con fetch).
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== SITE_HOST && parse_url($origin, PHP_URL_HOST) !== 'www.' . SITE_HOST) {
+$originHost = $origin === '' ? '' : (string)parse_url($origin, PHP_URL_HOST);
+if ($origin !== '' && $originHost !== SITE_HOST && $originHost !== 'www.' . SITE_HOST) {
     reply(403, ['ok' => false, 'error' => 'origen']);
 }
 
-$raw = file_get_contents('php://input', false, null, 0, 4096);
-$data = json_decode($raw ?: '', true);
+$data = json_decode(file_get_contents('php://input', false, null, 0, 4096) ?: '', true);
 if (!is_array($data)) reply(400, ['ok' => false, 'error' => 'datos_invalidos']);
 
 // Campo trampa: las personas no lo ven; los bots lo llenan. Se responde "ok" sin enviar nada.
 if (trim((string)($data['empresa'] ?? '')) !== '') reply(200, ['ok' => true]);
 
-$clean = fn($v, $max) => mb_substr(trim(preg_replace('/[\r\n\t]+/', ' ', (string)$v)), 0, $max);
+// Limpieza: sin saltos de línea ni caracteres de control (evita inyección de encabezados).
+$clean = fn($v, int $max): string => mb_substr(trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$v)), 0, $max);
 $nombre = $clean($data['nombre'] ?? '', 80);
 $tel    = preg_replace('/\D/', '', (string)($data['whatsapp'] ?? ''));
-$correo = $clean($data['email'] ?? '', 120);
+$correo = mb_strtolower($clean($data['email'] ?? '', 120));
 $origen = $clean($data['origen'] ?? 'dossier', 60);
 
-if (mb_strlen($nombre) < 2 || strlen($tel) < 10 || strlen($tel) > 15 || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+$nombreOk = mb_strlen($nombre) >= 2 && !preg_match('#https?://|www\.|[<>]#i', $nombre);
+if (!$nombreOk || strlen($tel) < 10 || strlen($tel) > 15 || !PHPMailer::validateAddress($correo)) {
     reply(422, ['ok' => false, 'error' => 'datos_invalidos']);
 }
 
-// Límite por IP: máximo MAX_PER_HOUR envíos por hora (contador en el directorio temporal del servidor).
-$ip = $_SERVER['REMOTE_ADDR'] ?? '0';
-$bucket = sys_get_temp_dir() . '/aurea_dossier_' . hash('sha256', $ip . date('YmdH'));
-$count = (int)@file_get_contents($bucket);
-if ($count >= MAX_PER_HOUR) reply(429, ['ok' => false, 'error' => 'demasiados_envios']);
-@file_put_contents($bucket, (string)($count + 1), LOCK_EX);
+if (over_limit('ip' . ($_SERVER['REMOTE_ADDR'] ?? '0') . date('YmdH'), MAX_PER_IP_HOUR)) {
+    reply(429, ['ok' => false, 'error' => 'demasiados_envios']);
+}
+// El dossier a un mismo correo, máximo MAX_PER_EMAIL_DAY veces al día (el aviso a info@ siempre sale).
+$enviarDossier = !over_limit('mail' . $correo . date('Ymd'), MAX_PER_EMAIL_DAY);
+
+$cred = smtp_credentials();
+if (!$cred) error_log('dossier.php: sin credenciales SMTP; usando mail() como respaldo');
 
 $fecha = (new DateTime('now', new DateTimeZone('America/Mazatlan')))->format('d/m/Y H:i');
 $wa = 'https://wa.me/' . (strlen($tel) === 10 ? '52' . $tel : $tel);
+$h = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 
-$subject = '=?UTF-8?B?' . base64_encode("Nueva solicitud de dossier: $nombre") . '?=';
-$body = "Nueva solicitud del dossier de ÁUREA Centro Histórico\n\n"
-      . "Nombre:   $nombre\n"
-      . "WhatsApp: $tel  ($wa)\n"
-      . "Correo:   $correo\n"
-      . "Fecha:    $fecha (hora de Mazatlán)\n"
-      . "Origen:   $origen\n\n"
-      . "Responde a este correo para escribirle directamente a $correo.\n";
-
-$headers = implode("\r\n", [
-    'From: =?UTF-8?B?' . base64_encode('Sitio ÁUREA') . '?= <' . FROM_EMAIL . '>',
-    'Reply-To: ' . $correo,
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
-]);
-
-$sent = mail(TO_EMAIL, $subject, $body, $headers, '-f' . FROM_EMAIL);
-if (!$sent) {
-    error_log('dossier.php: mail() devolvió false');
+// 1. Aviso interno a info@
+try {
+    $m = new_mail($cred);
+    $m->addAddress(INFO_EMAIL);
+    $m->addReplyTo($correo, $nombre);
+    $m->Subject = "Nueva solicitud de dossier: $nombre";
+    $m->Body = "Nueva solicitud del dossier de ÁUREA Centro Histórico\n\n"
+             . "Nombre:   $nombre\n"
+             . "WhatsApp: $tel  ($wa)\n"
+             . "Correo:   $correo\n"
+             . "Fecha:    $fecha (hora de Mazatlán)\n"
+             . "Origen:   $origen\n"
+             . "Dossier enviado a la persona: " . ($enviarDossier ? 'sí' : 'no (ya lo pidió hoy)') . "\n\n"
+             . "Responde a este correo para escribirle directamente a $correo.\n";
+    $m->send();
+} catch (MailException $e) {
+    error_log('dossier.php aviso: ' . $e->getMessage());
     reply(502, ['ok' => false, 'error' => 'envio']);
 }
+
+// 2. Dossier para la persona (texto fijo: no incluye datos escritos por el visitante)
+if ($enviarDossier) {
+    try {
+        $d = new_mail($cred);
+        $d->addAddress($correo);
+        $d->addReplyTo(INFO_EMAIL, FROM_NAME);
+        $d->Subject = 'Tu dossier de ÁUREA Centro Histórico';
+        $d->isHTML(true);
+        $d->Body = '<div style="font-family:Georgia,serif;color:#2A2420;max-width:560px;margin:0 auto;padding:24px;background:#FFF5EA">'
+                 . '<p style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#B4530F;margin:0 0 12px">ÁUREA Centro Histórico</p>'
+                 . '<p style="font-size:18px;line-height:1.5">Gracias por tu interés en <b><i>ÁUREA Centro Histórico</i></b>, residencias boutique dentro de una joya Art Déco en el corazón de Mazatlán.</p>'
+                 . '<p style="font-size:18px;line-height:1.5">Aquí tienes el dossier con los planos, las amenidades y todo el proyecto:</p>'
+                 . '<p style="text-align:center;margin:28px 0"><a href="' . $h(DOSSIER_URL) . '" style="background:#2A2A2A;color:#FFF5EA;text-decoration:none;padding:14px 28px;border-radius:99px;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.15em;text-transform:uppercase">Descargar dossier (PDF)</a></p>'
+                 . '<p style="font-size:16px;line-height:1.5">¿Quieres agendar una visita o resolver dudas? Escríbenos por WhatsApp al ' . $h(WHATSAPP) . ' o responde a este correo.</p>'
+                 . '<p style="font-size:13px;color:#8F6A66;margin-top:28px">Recibiste este correo porque solicitaste el dossier en aureacentrohistorico.mx.</p>'
+                 . '</div>';
+        $d->AltBody = "Gracias por tu interés en ÁUREA Centro Histórico.\n\n"
+                    . "Descarga el dossier aquí:\n" . DOSSIER_URL . "\n\n"
+                    . "¿Quieres agendar una visita? Escríbenos por WhatsApp al " . WHATSAPP . " o responde a este correo.\n\n"
+                    . "Recibiste este correo porque solicitaste el dossier en aureacentrohistorico.mx.";
+        $d->send();
+    } catch (MailException $e) {
+        // El aviso a info@ ya salió: el equipo puede mandar el dossier a mano.
+        error_log('dossier.php dossier: ' . $e->getMessage());
+    }
+}
+
 reply(200, ['ok' => true]);
