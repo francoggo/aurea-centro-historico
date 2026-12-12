@@ -1,0 +1,45 @@
+# Genera la versión en inglés (en/) con DeepL cada vez que cambian las páginas en español.
+# Requiere el secreto DEEPL_API_KEY en Settings → Secrets and variables → Actions.
+name: Traducir al inglés (DeepL)
+
+on:
+  push:
+    branches: [main, 'idioma-*']
+    paths:
+      - '*.html'
+      - 'i18n/**'
+      - 'tools/translate.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translate
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Traducir con DeepL
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: |
+          if [ -z "$DEEPL_API_KEY" ]; then
+            echo "::error::Falta el secreto DEEPL_API_KEY (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          python3 tools/translate.py
+      - name: Guardar la versión en inglés
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add en js/i18n-en.js api/i18n-en.json i18n/cache.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios en la traducción."
+          else
+            git commit -m "Actualiza la versión en inglés (DeepL)"
+            git push
+          fi

@@ -5,6 +5,9 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WA = '526692494147';
   const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  // Idioma: en/ carga js/i18n-en.js (generado con DeepL por tools/translate.py) antes de este archivo.
+  const EN = document.documentElement.lang === 'en', BASE = EN ? '../' : '';
+  const t = (s, v = {}) => ((window.I18N && window.I18N[s]) || s).replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 
   /* ---------- preloader ---------- */
   const pre = $('#preloader');
@@ -209,10 +212,10 @@
   ];
   const modal = $('#modal');
   const openModel = (m) => {
-    $('#mPlan').style.setProperty('--bg', m.bg); $('#mImg').src = `assets/img/plans/${m.k}.webp`; $('#mImg').alt = `Plano del modelo ${m.n}`;
+    $('#mPlan').style.setProperty('--bg', m.bg); $('#mImg').src = `${BASE}assets/img/plans/${m.k}.webp`; $('#mImg').alt = t('Plano del modelo {modelo}', { modelo: m.n });
     $('#mTitle').textContent = m.n + (m.sub ? ' ' + m.sub : ''); $('#mM2').textContent = m.m2 + ' m²';
-    $('#mList').innerHTML = m.d.map(x => `<li>${x}</li>`).join('');
-    $('#mCta').href = wa(`Hola, quiero la ficha técnica del modelo ${m.n}${m.sub ? ' ' + m.sub : ''} (${m.m2} m²) de ÁUREA Centro Histórico.`);
+    $('#mList').innerHTML = m.d.map(x => `<li>${t(x)}</li>`).join('');
+    $('#mCta').href = wa(t('Hola, quiero la ficha técnica del modelo {modelo} ({m2} m²) de ÁUREA Centro Histórico.', { modelo: m.n + (m.sub ? ' ' + m.sub : ''), m2: m.m2 }));
     modal.showModal();
   };
 
@@ -228,13 +231,13 @@
     cur = i; const m = M[i], list = idx.filter(ok), pos = list.indexOf(i);
     tabBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
     stage.style.setProperty('--bg-m', m.bg);
-    stImg.src = `assets/img/plans/${m.k}.webp`; stImg.alt = `Plano del modelo ${m.n}`;
+    stImg.src = `${BASE}assets/img/plans/${m.k}.webp`; stImg.alt = t('Plano del modelo {modelo}', { modelo: m.n });
     anim(stImg, `translateX(${dir * 70}px) scale(.94)`, 0, 800);
     $('#mstageCount').textContent = `${String(pos + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
     $('#mstageName').textContent = m.n; anim($('#mstageName'), 'translateY(30px)', 120);
     $('#mstageM2').textContent = m.m2 + ' m²'; anim($('#mstageM2'), 'translateY(24px)', 200);
     const lis = $('#mstageList');
-    lis.innerHTML = m.d.map(x => `<li>${x}</li>`).join('');
+    lis.innerHTML = m.d.map(x => `<li>${t(x)}</li>`).join('');
     $$('li', lis).forEach((li, k) => anim(li, 'translateY(16px)', 260 + k * 70, 600));
   };
   const step = (d) => { const list = idx.filter(ok); if (!list.length) return; const p = Math.max(0, list.indexOf(cur)); showModel(list[(p + d + list.length) % list.length], d); };
@@ -290,7 +293,7 @@
 
   /* ---------- dossier: WhatsApp y correo obligatorios ---------- */
   // api/dossier.php avisa a info@aureacentrohistorico.mx y le manda el dossier a la persona.
-  const DOSSIER_ENDPOINT = 'api/dossier.php';
+  const DOSSIER_ENDPOINT = BASE + 'api/dossier.php';
   const dm = $('#dossierModal'), dform = $('#dossierForm'), dnote = $('#dossierNote');
   $('#dossierBtn').addEventListener('click', () => { dnote.textContent = ''; dm.showModal(); });
   $('#dmX').addEventListener('click', () => dm.close());
@@ -300,15 +303,15 @@
     const name = dform.nombre.value.trim(), tel = dform.whatsapp.value.replace(/\D/g, ''), mail = dform.email.value.trim();
     const nameOk = name.length >= 2, telOk = tel.length >= 10, mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
     dform.nombre.classList.toggle('is-bad', !nameOk); dform.whatsapp.classList.toggle('is-bad', !telOk); dform.email.classList.toggle('is-bad', !mailOk);
-    if (!nameOk || !telOk || !mailOk) { dnote.textContent = 'Escribe tu nombre, un WhatsApp de 10 dígitos y un correo válido.'; return; }
-    if (!DOSSIER_ENDPOINT) { dnote.textContent = 'El envío no está disponible en este momento.'; return; }
-    dnote.textContent = 'Enviando…';
+    if (!nameOk || !telOk || !mailOk) { dnote.textContent = t('Escribe tu nombre, un WhatsApp de 10 dígitos y un correo válido.'); return; }
+    if (!DOSSIER_ENDPOINT) { dnote.textContent = t('El envío no está disponible en este momento.'); return; }
+    dnote.textContent = t('Enviando…');
     try {
-      const r = await fetch(DOSSIER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: name, whatsapp: tel, email: mail, empresa: dform.empresa.value, origen: 'dossier ÁUREA' }) });
+      const r = await fetch(DOSSIER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: name, whatsapp: tel, email: mail, empresa: dform.empresa.value, origen: EN ? 'dossier ÁUREA (EN)' : 'dossier ÁUREA', lang: EN ? 'en' : 'es' }) });
       const res = await r.json().catch(() => ({}));
-      if (r.status === 429) { dnote.textContent = 'Recibimos varias solicitudes desde tu conexión. Intenta más tarde o escríbenos por WhatsApp.'; return; }
+      if (r.status === 429) { dnote.textContent = t('Recibimos varias solicitudes desde tu conexión. Intenta más tarde o escríbenos por WhatsApp.'); return; }
       if (!r.ok || !res.ok) throw new Error(res.error || 'HTTP ' + r.status);
-      dform.reset(); dnote.textContent = '¡Listo! Te enviamos el dossier a tu correo. Si no lo ves, revisa tu carpeta de spam.';
-    } catch (err) { dnote.textContent = 'No pudimos enviarlo. Intenta de nuevo en unos minutos.'; }
+      dform.reset(); dnote.textContent = t('¡Listo! Te enviamos el dossier a tu correo. Si no lo ves, revisa tu carpeta de spam.');
+    } catch (err) { dnote.textContent = t('No pudimos enviarlo. Intenta de nuevo en unos minutos.'); }
   });
 })();

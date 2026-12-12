@@ -1,0 +1,37 @@
+{
+  "_nota": "Textos que generan js/main.js y api/dossier.php. tools/translate.py los traduce con DeepL a inglés (EN-US) y escribe js/i18n-en.js y api/i18n-en.json. Las llaves entre {} no se traducen.",
+  "js": [
+    "Sala / comedor",
+    "Sala",
+    "Comedor",
+    "Cocina",
+    "Área de lavado",
+    "Cuarto de lavado",
+    "Patio central",
+    "Terraza privada con vista",
+    "1 recámara",
+    "2 recámaras",
+    "3 recámaras",
+    "1 baño",
+    "1.5 baños",
+    "2 baños",
+    "3.5 baños",
+    "Plano del modelo {modelo}",
+    "Hola, quiero la ficha técnica del modelo {modelo} ({m2} m²) de ÁUREA Centro Histórico.",
+    "Escribe tu nombre, un WhatsApp de 10 dígitos y un correo válido.",
+    "El envío no está disponible en este momento.",
+    "Enviando…",
+    "Recibimos varias solicitudes desde tu conexión. Intenta más tarde o escríbenos por WhatsApp.",
+    "¡Listo! Te enviamos el dossier a tu correo. Si no lo ves, revisa tu carpeta de spam.",
+    "No pudimos enviarlo. Intenta de nuevo en unos minutos."
+  ],
+  "email": [
+    "Tu dossier de ÁUREA Centro Histórico",
+    "Gracias por tu interés en <b><i>ÁUREA Centro Histórico</i></b>, residencias boutique dentro de una joya Art Déco en el corazón de Mazatlán.",
+    "Aquí tienes el dossier con los planos, las amenidades y todo el proyecto:",
+    "Descargar dossier (PDF)",
+    "El dossier está en español; con gusto resolvemos tus dudas en inglés.",
+    "¿Quieres agendar una visita o resolver dudas? Escríbenos por WhatsApp al {whatsapp} o responde a este correo.",
+    "Recibiste este correo porque solicitaste el dossier en aureacentrohistorico.mx."
+  ]
+}

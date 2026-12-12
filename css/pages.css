@@ -22,3 +22,10 @@ h2{font-family:'Josefin Sans',system-ui,sans-serif;font-weight:500;font-size:15p
 .foot{background:var(--dark);color:var(--cream);text-align:center;padding:36px 22px;font-size:15px}
 .foot a{color:var(--cream)}
 .foot nav{margin-bottom:10px}
+
+/* botón de idioma ES / EN */
+.lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(42,36,32,.25);border-radius:99px;font-family:'Josefin Sans',system-ui,sans-serif;font-size:12px;letter-spacing:.16em;line-height:1;flex:none}
+.lang__opt{display:inline-block;padding:8px 10px 7px 12px;border-radius:99px;text-decoration:none;color:var(--ink);transition:background .25s,color .25s}
+a.lang__opt:hover{background:#E6D4BE}
+.lang__opt.is-on{background:var(--dark);color:var(--cream)}
+.top__r{display:flex;align-items:center;gap:18px}
