@@ -6,6 +6,8 @@
 
 - Sitio: https://aureacentrohistorico.mx/
 - Contacto (WhatsApp / teléfono): +52 669 249 4147 — https://wa.me/526692494147
+- Instagram: https://www.instagram.com/aureacentrohistorico/
+- Facebook: https://www.facebook.com/aureacentrohistorico
 - Dirección: Niños Héroes y Sixto Osuna, Centro Histórico, Mazatlán, Sinaloa, México
 
 ## Memoria de Áurea

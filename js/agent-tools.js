@@ -15,6 +15,8 @@
     name: 'ÁUREA Centro Histórico',
     telephone: '+52 669 249 4147',
     whatsapp: 'https://wa.me/526692494147',
+    instagram: 'https://www.instagram.com/aureacentrohistorico/',
+    facebook: 'https://www.facebook.com/aureacentrohistorico',
     address: 'Niños Héroes y Sixto Osuna, Centro Histórico, Mazatlán, Sinaloa, México',
     operator: 'R+G (constructora, desarrollos y real estate)'
   };
