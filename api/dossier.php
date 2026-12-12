@@ -114,6 +114,11 @@ $nombre = $clean($data['nombre'] ?? '', 80);
 $tel    = preg_replace('/\D/', '', (string)($data['whatsapp'] ?? ''));
 $correo = mb_strtolower($clean($data['email'] ?? '', 120));
 $origen = $clean($data['origen'] ?? 'dossier', 60);
+$lang   = ($data['lang'] ?? 'es') === 'en' ? 'en' : 'es';
+
+// Textos del correo en inglés: api/i18n-en.json, generado con DeepL por tools/translate.py.
+$I18N = $lang === 'en' ? (json_decode((string)@file_get_contents(__DIR__ . '/i18n-en.json'), true) ?: []) : [];
+$T = fn(string $s, array $v = []): string => strtr($I18N[$s] ?? $s, array_combine(array_map(fn($k) => '{' . $k . '}', array_keys($v)), array_values($v)) ?: []);
 
 $nombreOk = mb_strlen($nombre) >= 2 && !preg_match('#https?://|www\.|[<>]#i', $nombre);
 if (!$nombreOk || strlen($tel) < 10 || strlen($tel) > 15 || !PHPMailer::validateAddress($correo)) {
@@ -145,6 +150,7 @@ try {
              . "Correo:   $correo\n"
              . "Fecha:    $fecha (hora de Mazatlán)\n"
              . "Origen:   $origen\n"
+             . 'Idioma:   ' . ($lang === 'en' ? 'inglés' : 'español') . "\n"
              . "Dossier enviado a la persona: " . ($enviarDossier ? 'sí' : 'no (ya lo pidió hoy)') . "\n\n"
              . "Responde a este correo para escribirle directamente a $correo.\n";
     $m->send();
@@ -159,20 +165,22 @@ if ($enviarDossier) {
         $d = new_mail($cred);
         $d->addAddress($correo);
         $d->addReplyTo(INFO_EMAIL, FROM_NAME);
-        $d->Subject = 'Tu dossier de ÁUREA Centro Histórico';
+        $d->Subject = $T('Tu dossier de ÁUREA Centro Histórico');
         $d->isHTML(true);
         $d->Body = '<div style="font-family:Georgia,serif;color:#2A2420;max-width:560px;margin:0 auto;padding:24px;background:#FFF5EA">'
                  . '<p style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#B4530F;margin:0 0 12px">ÁUREA Centro Histórico</p>'
-                 . '<p style="font-size:18px;line-height:1.5">Gracias por tu interés en <b><i>ÁUREA Centro Histórico</i></b>, residencias boutique dentro de una joya Art Déco en el corazón de Mazatlán.</p>'
-                 . '<p style="font-size:18px;line-height:1.5">Aquí tienes el dossier con los planos, las amenidades y todo el proyecto:</p>'
-                 . '<p style="text-align:center;margin:28px 0"><a href="' . $h(DOSSIER_URL) . '" style="background:#2A2A2A;color:#FFF5EA;text-decoration:none;padding:14px 28px;border-radius:99px;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.15em;text-transform:uppercase">Descargar dossier (PDF)</a></p>'
-                 . '<p style="font-size:16px;line-height:1.5">¿Quieres agendar una visita o resolver dudas? Escríbenos por WhatsApp al ' . $h(WHATSAPP) . ' o responde a este correo.</p>'
-                 . '<p style="font-size:13px;color:#8F6A66;margin-top:28px">Recibiste este correo porque solicitaste el dossier en aureacentrohistorico.mx.</p>'
+                 . '<p style="font-size:18px;line-height:1.5">' . $T('Gracias por tu interés en <b><i>ÁUREA Centro Histórico</i></b>, residencias boutique dentro de una joya Art Déco en el corazón de Mazatlán.') . '</p>'
+                 . '<p style="font-size:18px;line-height:1.5">' . $T('Aquí tienes el dossier con los planos, las amenidades y todo el proyecto:') . '</p>'
+                 . '<p style="text-align:center;margin:28px 0"><a href="' . $h(DOSSIER_URL) . '" style="background:#2A2A2A;color:#FFF5EA;text-decoration:none;padding:14px 28px;border-radius:99px;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.15em;text-transform:uppercase">' . $h($T('Descargar dossier (PDF)')) . '</a></p>'
+                 . ($lang === 'en' ? '<p style="font-size:16px;line-height:1.5;font-style:italic">' . $h($T('El dossier está en español; con gusto resolvemos tus dudas en inglés.')) . '</p>' : '')
+                 . '<p style="font-size:16px;line-height:1.5">' . $h($T('¿Quieres agendar una visita o resolver dudas? Escríbenos por WhatsApp al {whatsapp} o responde a este correo.', ['whatsapp' => WHATSAPP])) . '</p>'
+                 . '<p style="font-size:13px;color:#8F6A66;margin-top:28px">' . $h($T('Recibiste este correo porque solicitaste el dossier en aureacentrohistorico.mx.')) . '</p>'
                  . '</div>';
-        $d->AltBody = "Gracias por tu interés en ÁUREA Centro Histórico.\n\n"
-                    . "Descarga el dossier aquí:\n" . DOSSIER_URL . "\n\n"
-                    . "¿Quieres agendar una visita? Escríbenos por WhatsApp al " . WHATSAPP . " o responde a este correo.\n\n"
-                    . "Recibiste este correo porque solicitaste el dossier en aureacentrohistorico.mx.";
+        $d->AltBody = strip_tags($T('Gracias por tu interés en <b><i>ÁUREA Centro Histórico</i></b>, residencias boutique dentro de una joya Art Déco en el corazón de Mazatlán.')) . "\n\n"
+                    . $T('Aquí tienes el dossier con los planos, las amenidades y todo el proyecto:') . "\n" . DOSSIER_URL . "\n\n"
+                    . ($lang === 'en' ? $T('El dossier está en español; con gusto resolvemos tus dudas en inglés.') . "\n\n" : '')
+                    . $T('¿Quieres agendar una visita o resolver dudas? Escríbenos por WhatsApp al {whatsapp} o responde a este correo.', ['whatsapp' => WHATSAPP]) . "\n\n"
+                    . $T('Recibiste este correo porque solicitaste el dossier en aureacentrohistorico.mx.');
         $d->send();
     } catch (MailException $e) {
         // El aviso a info@ ya salió: el equipo puede mandar el dossier a mano.

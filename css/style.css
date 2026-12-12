@@ -233,6 +233,7 @@ dialog::backdrop{background:rgba(25,20,18,.78);backdrop-filter:blur(8px)}
 
 /* ubicación */
 .ubi{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,70px);align-items:start}
+.ubi>*{min-width:0}
 .ubi__text{padding:clamp(24px,3vw,46px) 0 0 clamp(0px,2vw,34px)}
 .ubi__star{font-size:clamp(28px,3.3vw,56px);line-height:1.08;font-weight:600;margin:0 0 24px;display:flex;gap:18px}
 .ubi__star span{color:#f6d94b;font-size:.7em;margin-top:.25em}
@@ -449,3 +450,9 @@ legend{width:100%;margin-bottom:8px}
 }
 /* campo trampa anti-spam del dossier: fuera de la vista */
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+/* botón de idioma ES / EN */
+.lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(42,36,32,.25);border-radius:99px;font-family:var(--f-disp);font-size:12px;letter-spacing:.16em;line-height:1;flex:none}
+.lang__opt{display:inline-block;padding:8px 10px 7px 12px;border-radius:99px;text-decoration:none;color:var(--ink);transition:background .25s,color .25s}
+a.lang__opt:hover{background:var(--sand)}
+.lang__opt.is-on{background:var(--dark);color:var(--cream)}
