@@ -214,7 +214,7 @@ def en_url(v, page_map):
     if not v or re.match(r'^(https?:|//|#|mailto:|tel:|data:|javascript:|/)', v):
         return v
     path = v.split('#')[0].split('?')[0]
-    if v in ('./', '.') or path in page_map:
+    if path in ('./', '.', '') or path in page_map:
         return v  # las páginas existen también dentro de en/
     return '../' + v
 
